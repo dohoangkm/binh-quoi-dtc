@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giải ngân Vốn Đầu tư công 2027 — UBND Phường Bình Quới</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-blue': '#004A99',
+            'brand-blue-mid': '#255DAD',
+            'brand-star': '#E50914',
+            'status-success': '#0E7C47',
+            'status-success-container': '#DCFCE7',
+            'on-status-success-container': '#064E2B',
+            'status-warning': '#B45309',
+            'status-warning-container': '#FEF3C7',
+            'on-status-warning-container': '#78350F',
+            'light-primary': '#00346F',
+            'light-on-primary': '#FFFFFF',
+            'light-secondary': '#4E5F7F',
+            'light-secondary-container': '#C6D7FD',
+            'light-on-secondary-container': '#1F304E',
+            'light-error': '#BA1A1A',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-surface': '#F9F9FF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F3F3FA',
+            'light-surface-container': '#EDEDF5',
+            'light-on-surface': '#191C21',
+            'light-on-surface-variant': '#424751',
+            'light-outline': '#737783',
+            'light-outline-variant': '#C2C6D3',
+          },
+          fontFamily: {
+            'sans': ['"Roboto"', 'system-ui', 'sans-serif'],
+            'mono': ['"Roboto Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500;600;700&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1!important; overflow:hidden; white-space:nowrap; vertical-align:middle; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .sticky-col { position: sticky; left: 0; z-index: 5; }
+    .drawer-backdrop { transition: opacity 180ms ease-out; }
+    .drawer-panel { transition: transform 220ms cubic-bezier(0.2, 0, 0, 1); }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F3F3FA; }
+    ::-webkit-scrollbar-thumb { background: #C2C6D3; border-radius: 9999px; }
+
+    /* ===== THỂ THỨC BÁO CÁO HÀNH CHÍNH A4 THEO NGHỊ ĐỊNH 30/2020/NĐ-CP ===== */
+    .nd30-sheet {
+      font-family: "Times New Roman", Times, serif;
+      color: #000000;
+      background: #FFFFFF;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 20mm 15mm 20mm 30mm; /* Trên 20, Phải 15, Dưới 20, Trái 30mm */
+      margin: 0 auto 20px auto;
+      box-sizing: border-box;
+      font-size: 13pt;
+      line-height: 1.38;
+      border: 1px solid #C2C6D3;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .nd30-sheet-land {
+      width: 297mm;
+      min-height: 210mm;
+      padding: 15mm 15mm 15mm 20mm;
+    }
+    .nd30-sheet p { margin: 0 0 6pt 0; text-align: justify; }
+    .nd30-indent { text-indent: 12.7mm; }
+    .nd30-tbl { width: 100%; border-collapse: collapse; margin: 8pt 0; font-size: 11pt; line-height: 1.25; }
+    .nd30-tbl th, .nd30-tbl td { border: 1px solid #000000; padding: 4pt 5pt; color: #000; }
+    .nd30-tbl th { font-weight: bold; text-align: center; background: #F5F5F5; }
+    .nd30-hdr-tbl { width: 100%; border-collapse: collapse; border: 0; margin-bottom: 12pt; }
+    .nd30-hdr-tbl td { border: 0; vertical-align: top; text-align: center; padding: 0; color: #000; }
+    .nd30-line-short { display: inline-block; border-top: 1px solid #000; width: 42%; height: 0; vertical-align: top; margin-top: 3pt; }
+    .nd30-line-full { display: inline-block; border-bottom: 1px solid #000; padding-bottom: 1.5pt; }
+    .nd30-sig-tbl { width: 100%; border-collapse: collapse; border: 0; margin-top: 14pt; page-break-inside: avoid; }
+    .nd30-sig-tbl td { border: 0; vertical-align: top; padding: 0; color: #000; }
+    .nd30-keep { page-break-inside: avoid; break-inside: avoid; }
+
+    @page {
+      size: A4 portrait;
+      margin: 20mm 15mm 20mm 30mm;
+      @top-center {
+        content: counter(page);
+        font-family: "Times New Roman", Times, serif;
+        font-size: 13pt;
+        color: #000;
+      }
+    }
+    @page :first {
+      @top-center { content: none; }
+    }
+    @page a4-portrait {
+      size: A4 portrait;
+      margin: 20mm 15mm 20mm 30mm;
+      @top-center {
+        content: counter(page);
+        font-family: "Times New Roman", Times, serif;
+        font-size: 13pt;
+        color: #000;
+      }
+    }
+    @page a4-portrait:first {
+      @top-center { content: none; }
+    }
+    @page a4-landscape {
+      size: A4 landscape;
+      margin: 15mm 15mm 15mm 20mm;
+      @top-center {
+        content: counter(page);
+        font-family: "Times New Roman", Times, serif;
+        font-size: 13pt;
+        color: #000;
+      }
+    }
+    @media print {
+      html, body { background: #FFFFFF !important; margin: 0 !important; padding: 0 !important; }
+      header, footer, #view-dashboard, #view-import, #report-controls, #toast-container, #detail-drawer, #confirm-modal, .no-print {
+        display: none !important;
+      }
+      #view-report { display: block !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+      #report-preview-wrap { background: #FFFFFF !important; border: 0 !important; padding: 0 !important; overflow: visible !important; }
+      .nd30-sheet {
+        page: a4-portrait;
+        width: auto !important; min-height: auto !important;
+        padding: 0 !important; margin: 0 !important;
+        border: 0 !important; box-shadow: none !important;
+      }
+      .nd30-sheet-land {
+        page: a4-landscape;
+        break-before: page; page-break-before: always;
+      }
+      .nd30-tbl th { background: #EDEDED !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-sans antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- STICKY HEADER -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant no-print">
+      <div class="max-w-[1440px] mx-auto px-4 lg:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 min-w-0">
+          <svg viewBox="0 0 120 120" class="w-11 h-11 shrink-0" role="img" aria-label="Logo UBND Phường Bình Quới">
+            <defs><clipPath id="bq-clip"><circle cx="60" cy="60" r="52"/></clipPath></defs>
+            <circle cx="60" cy="60" r="58" fill="#FFF" stroke="#004A99" stroke-width="2.5"/>
+            <circle cx="60" cy="60" r="53.5" fill="none" stroke="#004A99" stroke-width="1.4"/>
+            <g clip-path="url(#bq-clip)">
+              <polygon points="48,16 50.2,22.8 57.3,22.8 51.6,27 53.7,33.8 48,29.6 42.3,33.8 44.4,27 38.7,22.8 45.8,22.8" fill="#E50914"/>
+              <text x="47" y="45" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="800" font-size="7.3" fill="#004A99" letter-spacing="-0.2">PHƯỜNG BÌNH QUỚI</text>
+              <text x="47" y="53" text-anchor="middle" font-family="Roboto,sans-serif" font-weight="700" font-size="5.6" fill="#004A99">THÀNH PHỐ HỒ CHÍ MINH</text>
+              <line x1="17" y1="55.5" x2="77" y2="55.5" stroke="#004A99" stroke-width="1"/>
+              <path d="M22 92V74H18V71H23V66H30V62H47V66H54V71H59V74H55V92H46V80C46 74 31 74 31 80V92Z" fill="#FFF" stroke="#004A99" stroke-width="1.6"/>
+              <polygon points="75,92 75,36 86,28 86,92" fill="#004A99"/>
+              <polygon points="87,92 87,44 97,50 97,92" fill="#00346F"/>
+              <polygon points="98,92 98,58 108,52 108,92" fill="#004A99"/>
+              <rect x="89.5" y="53" width="2.5" height="3.5" fill="#FFF"/><rect x="89.5" y="60" width="2.5" height="3.5" fill="#FFF"/><rect x="89.5" y="67" width="2.5" height="3.5" fill="#FFF"/>
+              <rect x="100.5" y="64" width="2.5" height="3" fill="#FFF"/><rect x="100.5" y="70" width="2.5" height="3" fill="#FFF"/>
+              <rect x="69" y="50" width="4" height="42" fill="#004A99"/>
+              <ellipse cx="70" cy="83" rx="3.2" ry="5.5" fill="#FFF" stroke="#004A99" stroke-width="1"/>
+              <ellipse cx="83" cy="82" rx="3.8" ry="6.2" fill="#FFF" stroke="#004A99" stroke-width="1"/>
+              <ellipse cx="98" cy="84" rx="2.8" ry="4.5" fill="#FFF" stroke="#004A99" stroke-width="1"/>
+              <path d="M5 91 Q42 80 115 95 L115 115 L5 115 Z" fill="#004A99"/>
+              <path d="M12 101 Q50 91 96 100 Q54 96 18 105 Z" fill="#FFF"/>
+            </g>
+          </svg>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-[17px] lg:text-[20px] font-bold text-light-primary leading-tight">UBND PHƯỜNG BÌNH QUỚI</h1>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">Kế hoạch 2027</span>
+              <span class="hidden md:inline text-[11px] font-semibold px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant">CV 2448/UBND-KTHTĐT</span>
+            </div>
+            <p id="header-sub-summary" class="text-[12px] text-light-on-surface-variant truncate">Theo dõi giải ngân vốn đầu tư công • 12 dự án, nhiệm vụ • Tổng vốn 144,65 tỷ đồng</p>
+          </div>
+        </div>
+
+        <!-- Main Nav -->
+        <nav role="tablist" aria-label="Điều hướng chính" class="inline-flex items-center p-1 rounded-lg bg-light-surface-container border border-light-outline-variant gap-1 order-3 md:order-2 w-full md:w-auto">
+          <button type="button" role="tab" id="nav-dashboard" data-page="dashboard" aria-selected="true"
+            class="nav-btn flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded bg-light-primary text-white text-[13px] font-semibold transition-colors">
+            <span class="material-symbols-outlined text-[17px]">dashboard</span><span>Dashboard</span>
+          </button>
+          <button type="button" role="tab" id="nav-import" data-page="import" aria-selected="false"
+            class="nav-btn flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface text-[13px] font-semibold relative transition-colors">
+            <span class="material-symbols-outlined text-[17px]">upload_file</span><span>Nhập số liệu</span>
+            <span id="nav-data-dot" class="hidden w-2 h-2 rounded-full bg-status-success absolute top-1 right-1" title="Đã có thực tế"></span>
+          </button>
+          <button type="button" role="tab" id="nav-report" data-page="report" aria-selected="false"
+            class="nav-btn flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-light-on-surface-variant hover:text-light-on-surface text-[13px] font-semibold transition-colors">
+            <span class="material-symbols-outlined text-[17px]">print</span><span>Báo cáo A4</span>
+          </button>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 order-2 md:order-3">
+          <button type="button" id="gs-status-pill" class="hidden xl:inline-flex items-center gap-1 px-2 py-1 rounded bg-light-surface-container-low border border-light-outline-variant text-[11px] font-semibold text-light-on-surface-variant hover:border-light-primary cursor-pointer" title="Mở cấu hình Google Sheets">
+            <span class="w-2 h-2 rounded-full bg-light-outline" id="gs-status-dot"></span>
+            <span id="gs-status-text">Sheets: Chưa nối</span>
+          </button>
+          <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+            <span class="material-symbols-outlined text-[16px] text-light-primary">calendar_month</span>
+            <select id="select-month" aria-label="Chọn kỳ báo cáo" class="bg-transparent border-0 p-0 pr-5 text-[12px] font-semibold text-light-on-surface focus:ring-0 cursor-pointer">
+              <option value="1">Tháng 01/2027</option><option value="2">Tháng 02/2027</option>
+              <option value="3" selected>Quý I (T3/2027)</option><option value="4">Tháng 04/2027</option>
+              <option value="5">Tháng 05/2027</option><option value="6">Quý II (T6/2027)</option>
+              <option value="7">Tháng 07/2027</option><option value="8">Tháng 08/2027</option>
+              <option value="9">Quý III (T9/2027)</option><option value="10">Tháng 10/2027</option>
+              <option value="11">Tháng 11/2027</option><option value="12">Quý IV (T12/2027)</option>
+            </select>
+          </div>
+          <button type="button" id="btn-export-xlsx" title="Xuất Excel / CSV"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low text-[12px] font-semibold">
+            <span class="material-symbols-outlined text-[17px]">download</span>
+            <span class="hidden sm:inline">Xuất Excel</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 1: DASHBOARD                                                -->
+    <!-- ================================================================ -->
+    <main id="view-dashboard" class="flex-1 max-w-[1440px] w-full mx-auto px-4 lg:px-6 py-5 flex flex-col gap-5">
+      <!-- Banner -->
+      <div id="dashboard-banner" class="rounded-xl border px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 bg-light-secondary-container/40 border-light-outline-variant">
+        <div class="flex items-center gap-2 text-[12.5px]">
+          <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0">info</span>
+          <span id="dashboard-banner-text"></span>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="inline-flex p-0.5 rounded-lg bg-white border border-light-outline-variant">
+            <button type="button" id="mode-plan" class="px-2.5 py-1 rounded text-[11px] font-semibold">Kế hoạch CV 2448</button>
+            <button type="button" id="mode-actual" class="px-2.5 py-1 rounded text-[11px] font-semibold">Thực tế &amp; So sánh</button>
+          </div>
+          <button type="button" id="btn-banner-import" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-light-primary text-white text-[11px] font-semibold hover:bg-brand-blue">
+            <span class="material-symbols-outlined text-[15px]">add_chart</span>Nhập số liệu
+          </button>
+          <button type="button" id="btn-banner-report" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white text-light-primary border border-light-outline-variant text-[11px] font-semibold hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[15px]">description</span>In A4 (NĐ 30)
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <article class="bg-white border border-light-outline-variant rounded-xl p-4 flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between"><span class="text-[13px] font-semibold text-light-on-surface-variant">Tổng vốn đầu tư công 2027</span><span class="material-symbols-outlined text-[20px] text-light-primary">account_balance</span></div>
+          <div><p id="kpi-total-ty" class="text-[32px] font-bold leading-tight tabular-nums">144,65 tỷ</p><p id="kpi-total-sub" class="text-[12px] text-light-on-surface-variant tabular-nums"></p></div>
+        </article>
+        <article class="bg-white border border-light-outline-variant rounded-xl p-4 flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between"><span id="kpi-period-label" class="text-[13px] font-semibold text-light-on-surface-variant"></span><span id="kpi-period-icon" class="material-symbols-outlined text-[20px] text-light-primary">payments</span></div>
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-baseline gap-2 flex-wrap"><p id="kpi-period-pct" class="text-[32px] font-bold leading-tight tabular-nums"></p><span id="kpi-period-amt" class="font-mono text-[12.5px] font-semibold text-light-on-surface-variant tabular-nums"></span></div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden relative">
+              <div id="kpi-period-bar" class="h-full rounded-full transition-all duration-200"></div>
+              <div id="kpi-period-marker" class="absolute top-0 bottom-0 w-0.5 bg-light-on-surface"></div>
+            </div>
+            <p id="kpi-period-note" class="text-[12px] text-light-on-surface-variant tabular-nums"></p>
+          </div>
+        </article>
+        <article class="bg-white border border-light-outline-variant rounded-xl p-4 flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between"><span class="text-[13px] font-semibold text-light-on-surface-variant">Dự báo cả năm 2027</span><span id="kpi-forecast-icon" class="material-symbols-outlined text-[20px] text-status-success">trending_up</span></div>
+          <div>
+            <div class="flex items-baseline gap-2 flex-wrap"><p id="kpi-forecast-pct" class="text-[32px] font-bold leading-tight text-status-success tabular-nums">100,0%</p><span id="kpi-forecast-amt" class="font-mono text-[12.5px] font-semibold text-light-on-surface-variant tabular-nums"></span></div>
+            <p id="kpi-forecast-note" class="text-[12px] text-light-on-surface-variant tabular-nums"></p>
+          </div>
+        </article>
+        <article class="bg-white border border-light-outline-variant rounded-xl p-4 flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between"><span class="text-[13px] font-semibold text-light-on-surface-variant">Cảnh báo tiến độ 3 cấp</span><span class="material-symbols-outlined text-[20px] text-status-success">verified</span></div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-quick-status="success" class="quick-status-btn p-2 rounded-lg bg-status-success-container text-on-status-success-container flex flex-col items-center hover:opacity-90">
+              <span id="kpi-cnt-green" class="text-[20px] font-bold leading-tight tabular-nums">0</span><span id="kpi-lbl-green" class="text-[11px] font-semibold">Đúng KH</span>
+            </button>
+            <button type="button" data-quick-status="warning" class="quick-status-btn p-2 rounded-lg bg-status-warning-container text-on-status-warning-container flex flex-col items-center hover:opacity-90">
+              <span id="kpi-cnt-yellow" class="text-[20px] font-bold leading-tight tabular-nums">0</span><span class="text-[11px] font-semibold">Đôn đốc HS</span>
+            </button>
+            <button type="button" data-quick-status="error" class="quick-status-btn p-2 rounded-lg bg-light-error-container text-light-on-error-container flex flex-col items-center hover:opacity-90">
+              <span id="kpi-cnt-red" class="text-[20px] font-bold leading-tight tabular-nums">0</span><span class="text-[11px] font-semibold">Báo động</span>
+            </button>
+          </div>
+          <p id="kpi-alert-note" class="text-[12px] text-light-on-surface-variant"></p>
+        </article>
+      </section>
+
+      <!-- 3 Sources & Quarterly Chart -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <article class="lg:col-span-7 bg-white border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+          <header class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 class="text-[15.5px] font-semibold">Phân lớp 03 nguồn vốn đầu tư công năm 2027</h2>
+              <p class="text-[12px] text-light-on-surface-variant">So sánh lũy kế tại kỳ đang chọn với kế hoạch năm của từng nguồn &amp; dự án</p>
+            </div>
+            <div class="inline-flex p-0.5 rounded-lg bg-light-surface-container border border-light-outline-variant gap-0.5 flex-wrap">
+              <button type="button" data-src-bar="all" class="src-bar-tab px-2.5 py-1 rounded text-[11px] font-semibold bg-light-primary text-white">3 nguồn</button>
+              <button type="button" data-src-bar="muc_tieu" class="src-bar-tab px-2.5 py-1 rounded text-[11px] font-semibold text-light-on-surface-variant">BS mục tiêu (4)</button>
+              <button type="button" data-src-bar="can_doi" class="src-bar-tab px-2.5 py-1 rounded text-[11px] font-semibold text-light-on-surface-variant">BS cân đối (6)</button>
+              <button type="button" data-src-bar="ngan_sach_tp" class="src-bar-tab px-2.5 py-1 rounded text-[11px] font-semibold text-light-on-surface-variant">NS TP (2)</button>
+            </div>
+          </header>
+          <div id="sources-summary-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+          <div id="source-bars-container" class="border-t border-light-outline-variant pt-3 flex flex-col gap-2.5 max-h-[300px] overflow-y-auto pr-1"></div>
+        </article>
+
+        <article class="lg:col-span-5 bg-white border border-light-outline-variant rounded-xl p-5 flex flex-col justify-between gap-3">
+          <header>
+            <h2 class="text-[15.5px] font-semibold">Tiến độ lũy kế theo quý (Q1 – Q4/2027)</h2>
+            <p class="text-[12px] text-light-on-surface-variant">So sánh 3 nguồn vốn với chỉ tiêu TP (≥20% • ≥45% • ≥75% • 100%)</p>
+          </header>
+          <div class="flex-1 flex flex-col justify-center gap-2 bg-light-surface-container-low rounded-lg p-3 border border-light-outline-variant">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
+              <div class="flex items-center gap-2.5">
+                <span class="flex items-center gap-1 text-light-primary"><span class="w-2.5 h-2.5 rounded-sm bg-light-primary"></span>BS mục tiêu</span>
+                <span class="flex items-center gap-1 text-brand-blue-mid"><span class="w-2.5 h-2.5 rounded-sm bg-brand-blue-mid"></span>BS cân đối</span>
+                <span class="flex items-center gap-1 text-light-secondary"><span class="w-2.5 h-2.5 rounded-sm bg-light-secondary"></span>NS TP</span>
+              </div>
+              <span class="flex items-center gap-1 text-brand-star"><span class="w-3.5 h-0.5 bg-brand-star inline-block"></span>Chỉ tiêu TP</span>
+            </div>
+            <div id="quarter-chart-wrap" class="w-full"></div>
+          </div>
+          <div id="quarter-highlight" class="p-3 rounded-lg flex items-start gap-2.5"></div>
+          <p class="text-[11px] leading-snug text-light-on-surface-variant flex items-start gap-1.5">
+            <span class="material-symbols-outlined text-[14px] text-status-warning shrink-0 mt-0.5">fact_check</span>
+            <span>Rà soát CV 2448: tr.2 ghi NS TP là 50.000 (đúng là <strong>50.050 tr</strong>); Phụ lục tr.7 dòng Tổng T1 ghi 28.100 (tổng 3 nguồn = <strong>28.300 tr</strong>). Hệ thống cộng chuẩn từ 12 dự án.</span>
+          </p>
+        </article>
+      </section>
+
+      <!-- S-Curve & Simulation -->
+      <section class="bg-white border border-light-outline-variant rounded-xl p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-7 flex flex-col gap-3">
+          <header class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-[18px] font-semibold">Đường cong Giải ngân 12 tháng &amp; Dự báo năm 2027</h2>
+              <p class="text-[12px] text-light-on-surface-variant">Rê chuột lên biểu đồ để xem chi tiết KH CV 2448, Thực tế và Chỉ tiêu TP</p>
+            </div>
+            <div class="inline-flex p-1 rounded-lg bg-light-surface-container border border-light-outline-variant gap-1">
+              <button type="button" id="curve-tab-month" class="px-3 py-1 rounded bg-light-primary text-white text-[11px] font-semibold">Theo tháng (T1–T12)</button>
+              <button type="button" id="curve-tab-quarter" class="px-3 py-1 rounded text-light-on-surface-variant text-[11px] font-semibold">Theo quý (Q1–Q4)</button>
+            </div>
+          </header>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-semibold text-light-on-surface-variant">
+            <span class="flex items-center gap-1.5"><span class="w-4 h-0.5 bg-light-primary"></span>KH CV 2448</span>
+            <span class="flex items-center gap-1.5"><span class="w-4 h-0.5 bg-status-success"></span>Thực tế đã nhập</span>
+            <span class="flex items-center gap-1.5"><span class="w-4 border-t-2 border-dashed border-brand-blue-mid"></span>Dự báo mô phỏng</span>
+            <span class="flex items-center gap-1.5"><span class="w-4 border-t-2 border-dashed border-brand-star"></span>Chỉ tiêu TP</span>
+          </div>
+          <div class="relative bg-light-surface-container-low border border-light-outline-variant rounded-lg p-3">
+            <div id="scurve-wrap"></div>
+            <div id="scurve-tooltip" class="hidden pointer-events-none absolute z-20 bg-light-on-surface text-white rounded-lg px-3 py-2 text-[12px] shadow-md min-w-[215px]"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col justify-between gap-4 bg-light-surface-container-low border border-light-outline-variant rounded-lg p-4">
+          <div class="flex flex-col gap-3.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="text-[15px] font-semibold flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-light-primary">tune</span>Bộ mô phỏng rủi ro &amp; điều phối</h3>
+              <span id="sim-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-status-success-container text-on-status-success-container">Đạt 100% kế hoạch</span>
+            </div>
+            <div>
+              <div class="flex justify-between text-[12px] mb-1">
+                <label for="sim-big-pct">Biến động 3 DA trọng điểm <span class="text-light-on-surface-variant">(72,2% vốn)</span></label>
+                <span id="sim-val-big" class="font-mono font-semibold text-light-primary tabular-nums">0%</span>
+              </div>
+              <input id="sim-big-pct" type="range" min="-30" max="0" step="2" value="0" class="w-full accent-light-primary cursor-pointer">
+              <p class="text-[11px] text-light-on-surface-variant">THCS Thanh Đa (50 tỷ), Trạm Y tế (33 tỷ), TTHC phường (21,5 tỷ)</p>
+            </div>
+            <div>
+              <div class="flex justify-between text-[12px] mb-1">
+                <label for="sim-thcs-delay">Chậm bàn giao MB / học tạm THCS Thanh Đa</label>
+                <span id="sim-val-delay" class="font-mono font-semibold text-light-primary tabular-nums">0 tháng</span>
+              </div>
+              <input id="sim-thcs-delay" type="range" min="0" max="4" step="1" value="0" class="w-full accent-light-primary cursor-pointer">
+              <p class="text-[11px] text-light-on-surface-variant">Dời lịch GN Biểu 1 (1T = -5 tỷ, 4T = -21 tỷ)</p>
+            </div>
+            <div>
+              <div class="flex justify-between text-[12px] mb-1">
+                <label for="sim-realloc">Điều chuyển vốn từ dự án nhanh</label>
+                <span id="sim-val-realloc" class="font-mono font-semibold text-light-primary tabular-nums">0,0 tỷ</span>
+              </div>
+              <input id="sim-realloc" type="range" min="0" max="20" step="1" value="0" class="w-full accent-light-primary cursor-pointer">
+            </div>
+            <button type="button" id="btn-reset-sim" class="self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-light-outline-variant text-light-primary text-[11px] font-semibold hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[15px]">restart_alt</span>Đặt lại mô phỏng
+            </button>
+          </div>
+          <div class="bg-white border border-light-outline-variant rounded-lg p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[12px] text-light-on-surface-variant">Ước tính cuối năm 2027</p>
+              <p id="sim-result-amt" class="font-mono text-[13px] font-semibold tabular-nums"></p>
+              <p id="sim-result-gap" class="text-[11.5px] text-light-on-surface-variant tabular-nums"></p>
+            </div>
+            <p id="sim-result-pct" class="text-[32px] font-bold text-status-success tabular-nums">100,0%</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Roadmap -->
+      <section class="bg-white border border-light-outline-variant rounded-xl p-5">
+        <h2 class="text-[15.5px] font-semibold">Lộ trình hoàn thành giải ngân 100% theo quý (Mục 2.c – CV 2448)</h2>
+        <p class="text-[12px] text-light-on-surface-variant mb-3">Bấm vào từng dự án để xem nhiệm vụ hằng tháng (Biểu số 2) và hồ sơ pháp lý (Biểu số II.3)</p>
+        <div id="roadmap-quarters" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </section>
+
+      <!-- 12 Projects Table -->
+      <section class="bg-white border border-light-outline-variant rounded-xl overflow-hidden">
+        <div class="p-4 lg:p-5 border-b border-light-outline-variant flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-[18px] font-semibold">Danh mục 12 Dự án, Nhiệm vụ Đầu tư công năm 2027</h2>
+              <p id="table-subtitle" class="text-[12px] text-light-on-surface-variant"></p>
+            </div>
+            <div class="inline-flex p-1 rounded-lg bg-light-surface-container border border-light-outline-variant gap-1 flex-wrap">
+              <button type="button" data-filter-src="all" class="tbl-src-tab px-3 py-1 rounded bg-light-primary text-white text-[11px] font-semibold">Tất cả (12)</button>
+              <button type="button" data-filter-src="muc_tieu" class="tbl-src-tab px-3 py-1 rounded text-light-on-surface-variant text-[11px] font-semibold">BS mục tiêu (4)</button>
+              <button type="button" data-filter-src="can_doi" class="tbl-src-tab px-3 py-1 rounded text-light-on-surface-variant text-[11px] font-semibold">BS cân đối (6)</button>
+              <button type="button" data-filter-src="ngan_sach_tp" class="tbl-src-tab px-3 py-1 rounded text-light-on-surface-variant text-[11px] font-semibold">NS TP (2)</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="relative flex-1 min-w-[200px] max-w-sm">
+              <span class="material-symbols-outlined text-[17px] text-light-outline absolute left-2.5 top-1/2 -translate-y-1/2">search</span>
+              <input id="filter-search" type="search" placeholder="Tìm theo tên hoặc mã STC..." class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-[12.5px] focus:bg-white focus:border-light-primary focus:ring-0">
+            </div>
+            <select id="filter-cat" aria-label="Lọc theo loại dự án" class="px-3 py-1.5 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-[12.5px] focus:ring-0 cursor-pointer">
+              <option value="all">Tất cả loại</option><option value="Chuyển tiếp">Chuyển tiếp (1)</option><option value="Khởi công mới">Khởi công mới (9)</option><option value="Chuẩn bị đầu tư">Chuẩn bị đầu tư (2)</option>
+            </select>
+            <select id="filter-status" aria-label="Lọc theo trạng thái" class="px-3 py-1.5 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-[12.5px] focus:ring-0 cursor-pointer">
+              <option value="all">Tất cả trạng thái</option><option value="success">Đạt / Vượt KH</option><option value="warning">Đôn đốc HS</option><option value="error">Báo động</option><option value="pending">Chưa đến kỳ</option>
+            </select>
+            <span class="ml-auto text-[12px] text-light-on-surface-variant">Đơn vị: <strong class="text-light-on-surface">triệu đồng</strong></span>
+          </div>
+        </div>
+        <div class="hidden lg:block overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant text-[11px] font-semibold uppercase text-light-on-surface-variant">
+              <tr>
+                <th class="px-3.5 py-3 w-10">STT</th>
+                <th class="px-3.5 py-3">Tên dự án &amp; Mã STC</th>
+                <th class="px-3 py-3">Nguồn / Loại</th>
+                <th class="px-3 py-3 text-right">KH 2027</th>
+                <th id="th-plan-period" class="px-3 py-3 text-right">KH lũy kế T3</th>
+                <th class="px-3 py-3 text-right">Thực tế GN</th>
+                <th class="px-3 py-3 text-right">Đạt / KH năm</th>
+                <th class="px-3 py-3 text-center">Xong 100%</th>
+                <th class="px-3 py-3">Cảnh báo</th>
+                <th class="px-3.5 py-3 text-right">Chi tiết</th>
+              </tr>
+            </thead>
+            <tbody id="project-table-body" class="divide-y divide-light-outline-variant text-[13px]"></tbody>
+            <tfoot id="project-table-foot" class="bg-light-surface-container-low border-t-2 border-light-outline-variant font-mono text-[12.5px] font-semibold"></tfoot>
+          </table>
+        </div>
+        <div id="project-cards-mobile" class="lg:hidden p-3 flex flex-col gap-2.5"></div>
+      </section>
+    </main>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 2: IMPORT & ĐỒNG BỘ GOOGLE SHEETS                           -->
+    <!-- ================================================================ -->
+    <main id="view-import" class="hidden flex-1 max-w-[1440px] w-full mx-auto px-4 lg:px-6 py-5 flex flex-col gap-5">
+      <section class="bg-white border border-light-outline-variant rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="text-[19px] font-bold text-light-primary">Nhập số liệu &amp; Đồng bộ Google Sheets</h2>
+            <span id="import-storage-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border"></span>
+          </div>
+          <p id="import-status-summary" class="text-[12.5px] text-light-on-surface-variant mt-1"></p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btn-dl-template-xlsx" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-light-outline-variant bg-white text-light-primary text-[12px] font-semibold hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-[17px]">table_view</span>Mẫu Excel</button>
+          <button type="button" id="btn-dl-template-csv" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-light-outline-variant bg-white text-light-primary text-[12px] font-semibold hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-[17px]">csv</span>Mẫu CSV</button>
+          <button type="button" id="btn-load-sample" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-light-secondary-container text-light-on-secondary-container text-[12px] font-semibold hover:opacity-90"><span class="material-symbols-outlined text-[17px]">science</span>Nạp mẫu thử (T1–T3)</button>
+          <button type="button" id="btn-clear-actuals" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-light-error-container text-light-on-error-container text-[12px] font-semibold hover:opacity-90"><span class="material-symbols-outlined text-[17px]">delete_sweep</span>Xóa thực tế</button>
+        </div>
+      </section>
+
+      <!-- Import Sub-Tabs -->
+      <div class="inline-flex p-1 rounded-lg bg-light-surface-container border border-light-outline-variant gap-1 self-start flex-wrap">
+        <button type="button" data-imp-tab="file" class="imp-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-primary text-white text-[13px] font-semibold"><span class="material-symbols-outlined text-[17px]">upload_file</span>Excel / CSV &amp; Dán</button>
+        <button type="button" data-imp-tab="manual" class="imp-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded text-light-on-surface-variant text-[13px] font-semibold"><span class="material-symbols-outlined text-[17px]">edit_note</span>Nhập thủ công</button>
+        <button type="button" data-imp-tab="gsheet" class="imp-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded text-light-on-surface-variant text-[13px] font-semibold"><span class="material-symbols-outlined text-[17px]">sync</span>Google Sheets</button>
+        <button type="button" data-imp-tab="plan" class="imp-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded text-light-on-surface-variant text-[13px] font-semibold"><span class="material-symbols-outlined text-[17px]">history</span>Điều chỉnh KH &amp; Lịch sử</button>
+      </div>
+
+      <!-- TAB A: FILE & PASTE -->
+      <section id="imp-panel-file" class="flex flex-col gap-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 bg-white border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-[15px] font-semibold">1. Tải file Excel (.xlsx, .xls) hoặc CSV</h3>
+              <div class="flex items-center gap-2 text-[12px]">
+                <label for="imp-target-month" class="text-light-on-surface-variant">Kỳ đơn lẻ:</label>
+                <select id="imp-target-month" class="px-2.5 py-1 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-[12px] focus:ring-0">
+                  <option value="1">T1/2027</option><option value="2">T2/2027</option><option value="3" selected>T3/2027 (Q1)</option>
+                  <option value="4">T4/2027</option><option value="5">T5/2027</option><option value="6">T6/2027 (Q2)</option>
+                  <option value="7">T7/2027</option><option value="8">T8/2027</option><option value="9">T9/2027 (Q3)</option>
+                  <option value="10">T10/2027</option><option value="11">T11/2027</option><option value="12">T12/2027 (Q4)</option>
+                </select>
+              </div>
+            </div>
+            <div id="dropzone" tabindex="0" role="button" class="border-2 border-dashed border-light-outline-variant rounded-xl p-7 bg-light-surface-container-low hover:border-light-primary hover:bg-light-secondary-container/20 transition-colors flex flex-col items-center text-center gap-2 cursor-pointer">
+              <div class="w-12 h-12 rounded-full bg-light-secondary-container text-light-primary flex items-center justify-center"><span class="material-symbols-outlined text-[26px]">cloud_upload</span></div>
+              <p class="text-[14.5px] font-semibold">Kéo thả file hoặc <span class="text-light-primary underline">chọn từ máy tính</span></p>
+              <p class="text-[12px] text-light-on-surface-variant">Khớp tự động theo Mã STC, Mã DA, STT (1–12) hoặc Tên dự án. Hỗ trợ cả ma trận T1–T12.</p>
+              <input id="file-input" type="file" accept=".xlsx,.xls,.csv,.txt" class="hidden">
+            </div>
+            <div class="flex flex-wrap gap-4 text-[12px] text-light-on-surface-variant">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="imp-merge-mode" value="merge" checked class="text-light-primary focus:ring-light-primary"><span>Ghi đè ô có dữ liệu (giữ tháng khác)</span></label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="radio" name="imp-merge-mode" value="replace" class="text-light-primary focus:ring-light-primary"><span>Thay thế toàn bộ thực tế 2027</span></label>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3">
+            <h3 class="text-[15px] font-semibold">2. Dán nhanh từ Excel / Google Sheets</h3>
+            <p class="text-[12px] text-light-on-surface-variant">Copy các dòng: <code class="font-mono text-[11px] bg-light-surface-container px-1 rounded">Mã STC / STT | Lũy kế GN (tr) | Ghi chú</code></p>
+            <textarea id="paste-textarea" rows="5" placeholder="8209757&#9;100&#9;Đã quyết toán T3&#10;8201880&#9;7600&#9;Chậm hồ sơ tạm ứng&#10;8201879&#9;15200&#9;Đúng tiến độ" class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low font-mono text-[12px] p-2.5 focus:bg-white focus:border-light-primary focus:ring-0"></textarea>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] text-light-on-surface-variant">Đơn vị: <strong>triệu đồng</strong></span>
+              <button type="button" id="btn-parse-paste" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-light-primary text-white text-[12px] font-semibold hover:bg-brand-blue"><span class="material-symbols-outlined text-[16px]">preview</span>Kiểm tra &amp; Xem trước</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview Card -->
+        <section id="import-preview-card" class="hidden bg-white border-2 border-light-primary rounded-xl overflow-hidden">
+          <div class="p-4 bg-light-secondary-container/30 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+            <div><h3 class="text-[15px] font-semibold text-light-primary">Xem trước &amp; Kiểm tra trước khi áp dụng</h3><p id="preview-meta" class="text-[12px] text-light-on-surface-variant"></p></div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="prev-cnt-ok" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-status-success-container text-on-status-success-container">0 hợp lệ</span>
+              <span id="prev-cnt-warn" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-status-warning-container text-on-status-warning-container">0 cảnh báo</span>
+              <span id="prev-cnt-err" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container">0 lỗi</span>
+              <button type="button" id="btn-cancel-preview" class="px-3 py-1.5 rounded-lg border border-light-outline-variant bg-white text-[12px] font-semibold">Hủy</button>
+              <button type="button" id="btn-confirm-import" class="inline-flex items-center gap-1 px-4 py-1.5 rounded-lg bg-status-success text-white text-[12px] font-semibold disabled:opacity-50"><span class="material-symbols-outlined text-[16px]">check_circle</span>Xác nhận áp dụng</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto max-h-[360px] overflow-y-auto">
+            <table class="w-full text-left border-collapse text-[12.5px]">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant sticky top-0 z-10"><tr id="preview-thead-row"></tr></thead>
+              <tbody id="preview-tbody" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- TAB B: MANUAL ENTRY -->
+      <section id="imp-panel-manual" class="hidden bg-white border border-light-outline-variant rounded-xl overflow-hidden">
+        <div class="p-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label for="manual-month" class="text-[13px] font-semibold">Kỳ nhập:</label>
+            <select id="manual-month" class="px-3 py-1.5 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-[12.5px] font-medium focus:ring-0">
+              <option value="1">Tháng 01/2027</option><option value="2">Tháng 02/2027</option><option value="3" selected>Tháng 03/2027 (Q1)</option>
+              <option value="4">Tháng 04/2027</option><option value="5">Tháng 05/2027</option><option value="6">Tháng 06/2027 (Q2)</option>
+              <option value="7">Tháng 07/2027</option><option value="8">Tháng 08/2027</option><option value="9">Tháng 09/2027 (Q3)</option>
+              <option value="10">Tháng 10/2027</option><option value="11">Tháng 11/2027</option><option value="12">Tháng 12/2027 (Q4)</option>
+            </select>
+            <div class="inline-flex p-0.5 rounded-lg bg-light-surface-container border border-light-outline-variant">
+              <button type="button" data-entry-type="cumulative" class="entry-type-btn px-2.5 py-1 rounded text-[11px] font-semibold">Số lũy kế</button>
+              <button type="button" data-entry-type="monthly" class="entry-type-btn px-2.5 py-1 rounded text-[11px] font-semibold">Phát sinh tháng</button>
+            </div>
+            <select id="manual-filter-src" aria-label="Lọc nguồn vốn nhập tay" class="px-2.5 py-1.5 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-[12px] focus:ring-0">
+              <option value="all">Tất cả (12)</option><option value="muc_tieu">BS mục tiêu (4)</option><option value="can_doi">BS cân đối (6)</option><option value="ngan_sach_tp">NS TP (2)</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-manual-fill-plan" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-light-outline-variant bg-white text-light-primary text-[12px] font-semibold"><span class="material-symbols-outlined text-[16px]">done_all</span>Điền = KH kỳ</button>
+            <button type="button" id="btn-manual-save" class="inline-flex items-center gap-1 px-4 py-1.5 rounded-lg bg-light-primary text-white text-[12px] font-semibold hover:bg-brand-blue"><span class="material-symbols-outlined text-[16px]">save</span>Lưu &amp; Cập nhật</button>
+          </div>
+        </div>
+        <div class="px-4 py-2 bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap justify-between gap-2 text-[12px]">
+          <div id="manual-live-totals" class="tabular-nums"></div>
+          <span class="text-light-on-surface-variant">Đơn vị: <strong>triệu đồng</strong> (trống = chưa báo cáo)</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant text-[11px] font-semibold uppercase text-light-on-surface-variant">
+              <tr>
+                <th class="px-3 py-2.5 sticky-col bg-light-surface-container-low">STT / Dự án</th>
+                <th class="px-3 py-2.5 text-right">KH năm</th>
+                <th id="manual-th-plan" class="px-3 py-2.5 text-right">KH lũy kế</th>
+                <th id="manual-th-prev" class="hidden px-3 py-2.5 text-right">Lũy kế T trước</th>
+                <th id="manual-th-input" class="px-3 py-2.5 text-right min-w-[155px]">Thực tế (tr)</th>
+                <th class="px-3 py-2.5 text-center">% / Cảnh báo</th>
+                <th class="px-3 py-2.5 min-w-[200px]">Ghi chú / Nút thắt hồ sơ</th>
+              </tr>
+            </thead>
+            <tbody id="manual-tbody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB C: ĐỒNG BỘ GOOGLE SHEETS -->
+      <section id="imp-panel-gsheet" class="hidden flex flex-col gap-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <!-- Method 1: Public Sheet URL Pull -->
+          <div class="lg:col-span-6 bg-white border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3.5">
+            <div class="flex items-start gap-2.5">
+              <div class="w-9 h-9 rounded-lg bg-status-success-container text-status-success flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">table_chart</span></div>
+              <div>
+                <h3 class="text-[15px] font-semibold">Cách 1: Kéo dữ liệu từ link Google Sheets công khai (1 chiều)</h3>
+                <p class="text-[12px] text-light-on-surface-variant">Không cần lập trình. Bật chia sẻ <em>“Bất kỳ ai có liên kết đều xem được”</em> rồi dán URL vào đây.</p>
+              </div>
+            </div>
+            <div>
+              <label for="gs-sheet-url" class="block text-[12px] font-semibold mb-1">Link Google Sheets (hoặc Sheet ID)</label>
+              <input id="gs-sheet-url" type="url" placeholder="https://docs.google.com/spreadsheets/d/1ABC.../edit#gid=0"
+                class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low font-mono text-[12px] px-3 py-2 focus:bg-white focus:border-light-primary focus:ring-0">
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-gs-pull-csv" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-light-primary text-white text-[12px] font-semibold hover:bg-brand-blue"><span class="material-symbols-outlined text-[16px]">cloud_download</span>Tải về &amp; Xem trước</button>
+              <button type="button" id="btn-gs-save-cfg" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-light-outline-variant bg-white text-[12px] font-semibold hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-[16px]">bookmark</span>Lưu cấu hình</button>
+            </div>
+            <p class="text-[11.5px] text-light-on-surface-variant bg-light-surface-container-low rounded-lg p-2.5 border border-light-outline-variant">
+              Mẹo: Nên tạo Google Sheet bằng cách tải <strong>Mẫu Excel (.xlsx)</strong> rồi mở lên Google Drive → <em>Lưu dưới dạng Google Trang tính</em> để cột T1–T12 khớp tuyệt đối 100%.
+            </p>
+          </div>
+
+          <!-- Method 2: Apps Script Two-Way Sync -->
+          <div class="lg:col-span-6 bg-white border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3.5">
+            <div class="flex items-start gap-2.5">
+              <div class="w-9 h-9 rounded-lg bg-light-secondary-container text-light-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">sync_alt</span></div>
+              <div>
+                <h3 class="text-[15px] font-semibold">Cách 2: Đồng bộ 2 chiều qua Google Apps Script (Khuyên dùng)</h3>
+                <p class="text-[12px] text-light-on-surface-variant">Đẩy trực tiếp số liệu từ web lên Google Sheets &amp; tải ngược về bất cứ lúc nào.</p>
+              </div>
+            </div>
+            <div>
+              <label for="gs-webapp-url" class="block text-[12px] font-semibold mb-1">URL Web App Google Apps Script (<code class="font-mono text-[11px]">.../exec</code>)</label>
+              <input id="gs-webapp-url" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-low font-mono text-[12px] px-3 py-2 focus:bg-white focus:border-light-primary focus:ring-0">
+            </div>
+            <label class="inline-flex items-center gap-2 text-[12px] cursor-pointer">
+              <input id="gs-auto-push" type="checkbox" class="rounded text-light-primary focus:ring-light-primary">
+              <span>Tự động đẩy lên Google Sheets mỗi khi bấm <strong>Lưu</strong> hoặc <strong>Xác nhận Import</strong></span>
+            </label>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-gs-push" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-status-success text-white text-[12px] font-semibold hover:opacity-95"><span class="material-symbols-outlined text-[16px]">cloud_upload</span>Đẩy lên Sheets</button>
+              <button type="button" id="btn-gs-pull-api" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-light-primary text-white text-[12px] font-semibold hover:bg-brand-blue"><span class="material-symbols-outlined text-[16px]">cloud_download</span>Kéo từ Sheets</button>
+              <button type="button" id="btn-gs-test" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-light-outline-variant bg-white text-[12px] font-semibold hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-[16px]">wifi_tethering</span>Kiểm tra</button>
+            </div>
+            <div id="gs-last-log" class="text-[11.5px] text-light-on-surface-variant font-mono bg-light-surface-container-low rounded-lg p-2.5 border border-light-outline-variant break-words">Trạng thái: Chưa thực hiện đồng bộ.</div>
+          </div>
+        </div>
+
+        <!-- Ready-to-copy Google Apps Script Guide -->
+        <div class="bg-white border border-light-outline-variant rounded-xl p-5 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-[15px] font-semibold">Hướng dẫn tạo API Google Apps Script trong 3 bước</h3>
+              <p class="text-[12px] text-light-on-surface-variant">1) Mở Google Sheet → <strong>Tiện ích mở rộng → Apps Script</strong> &nbsp;•&nbsp; 2) Dán đoạn mã dưới đây &amp; Lưu &nbsp;•&nbsp; 3) <strong>Triển khai → Tùy chọn triển khai mới → Ứng dụng web</strong> (Thực thi: <em>Tôi</em>, Ai có quyền truy cập: <em>Bất kỳ ai</em>) rồi dán URL <code>/exec</code> vào ô trên.</p>
+            </div>
+            <button type="button" id="btn-copy-gas" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-light-primary text-white text-[12px] font-semibold hover:bg-brand-blue">
+              <span class="material-symbols-outlined text-[16px]">content_copy</span>Sao chép mã Apps Script
+            </button>
+          </div>
+          <pre id="gas-code-block" class="bg-[#191C21] text-[#E2E2E9] rounded-lg p-4 text-[11.5px] font-mono overflow-x-auto leading-relaxed">const SHEET_ACTUAL = 'Thuc_Te_2027';
+const SHEET_PLAN = 'Ke_Hoach_CV2448';
+
+function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName(SHEET_ACTUAL);
+  if (!sh || sh.getLastRow() === 0) {
+    return jsonOut({ ok: false, error: 'Chưa có dữ liệu ở sheet ' + SHEET_ACTUAL + '. Hãy bấm Đẩy lên Sheets trước.' });
+  }
+  const rows = sh.getDataRange().getValues();
+  return jsonOut({ ok: true, sheet: SHEET_ACTUAL, updatedAt: new Date().toISOString(), rows: rows });
+}
+
+function doPost(e) {
+  try {
+    if (!e || !e.postData || !e.postData.contents) {
+      return jsonOut({ ok: false, error: 'Không nhận được nội dung dữ liệu.' });
+    }
+    const payload = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let count = 0;
+    if (Array.isArray(payload.actualRows) && payload.actualRows.length && payload.actualRows[0].length) {
+      let sh = ss.getSheetByName(SHEET_ACTUAL) || ss.insertSheet(SHEET_ACTUAL);
+      sh.clearContents();
+      sh.getRange(1, 1, payload.actualRows.length, payload.actualRows[0].length).setValues(payload.actualRows);
+      sh.getRange(1, 1, 1, payload.actualRows[0].length).setFontWeight('bold').setBackground('#D7E2FF');
+      sh.setFrozenRows(1);
+      count = Math.max(0, payload.actualRows.length - 1);
+    }
+    if (Array.isArray(payload.planRows) && payload.planRows.length && payload.planRows[0].length) {
+      let sp = ss.getSheetByName(SHEET_PLAN) || ss.insertSheet(SHEET_PLAN);
+      sp.clearContents();
+      sp.getRange(1, 1, payload.planRows.length, payload.planRows[0].length).setValues(payload.planRows);
+      sp.getRange(1, 1, 1, payload.planRows[0].length).setFontWeight('bold').setBackground('#EDEDF5');
+      sp.setFrozenRows(1);
+    }
+    return jsonOut({ ok: true, message: 'Đã đồng bộ ' + count + ' dự án', updatedAt: new Date().toISOString() });
+  } catch (err) {
+    return jsonOut({ ok: false, error: String(err) });
+  }
+}
+
+function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+        </div>
+      </section>
+
+      <!-- TAB D: PLAN ADJUST & HISTORY -->
+      <section id="imp-panel-plan" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-7 bg-white border border-light-outline-variant rounded-xl overflow-hidden">
+          <div class="p-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
+            <div><h3 class="text-[15px] font-semibold">Điều chỉnh Kế hoạch vốn năm 2027</h3><p class="text-[12px] text-light-on-surface-variant">Tự tỷ lệ lại kế hoạch từng tháng khi UBND TP điều chỉnh vốn.</p></div>
+            <div class="flex gap-2">
+              <button type="button" id="btn-reset-plan" class="px-3 py-1.5 rounded-lg border border-light-outline-variant bg-white text-[12px] font-semibold">Về gốc CV 2448</button>
+              <button type="button" id="btn-save-plan" class="px-3.5 py-1.5 rounded-lg bg-light-primary text-white text-[12px] font-semibold">Lưu KH mới</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-[12.5px]">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant text-[11px] uppercase text-light-on-surface-variant">
+                <tr><th class="px-3 py-2.5">Dự án</th><th class="px-3 py-2.5 text-right">Gốc CV 2448</th><th class="px-3 py-2.5 text-right">Điều chỉnh (tr)</th></tr>
+              </thead>
+              <tbody id="plan-adjust-tbody" class="divide-y divide-light-outline-variant"></tbody>
+              <tfoot id="plan-adjust-tfoot" class="bg-light-surface-container-low border-t-2 border-light-outline-variant font-mono text-[12.5px] font-semibold"></tfoot>
+            </table>
+          </div>
+        </div>
+        <div class="lg:col-span-5 bg-white border border-light-outline-variant rounded-xl overflow-hidden">
+          <div class="p-4 border-b border-light-outline-variant flex items-center justify-between">
+            <div><h3 class="text-[15px] font-semibold">Lịch sử nhập &amp; đồng bộ</h3><p class="text-[12px] text-light-on-surface-variant">Tối đa 40 đợt gần nhất trên trình duyệt.</p></div>
+            <button type="button" id="btn-clear-history" class="px-2.5 py-1 rounded border border-light-outline-variant text-[11px] font-semibold">Xóa log</button>
+          </div>
+          <div id="import-history-list" class="p-4 flex flex-col gap-2 max-h-[450px] overflow-y-auto"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 3: IN BÁO CÁO CHUẨN A4 THEO NGHỊ ĐỊNH 30/2020/NĐ-CP         -->
+    <!-- ================================================================ -->
+    <main id="view-report" class="hidden flex-1 max-w-[1440px] w-full mx-auto px-4 lg:px-6 py-5 flex flex-col gap-5">
+      <!-- Report Config Toolbar (Hidden on Print) -->
+      <section id="report-controls" class="bg-white border border-light-outline-variant rounded-xl p-5 flex flex-col gap-4 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-[19px] font-bold text-light-primary">In báo cáo chuẩn A4 theo Nghị định 30/2020/NĐ-CP</h2>
+            <p class="text-[12px] text-light-on-surface-variant">Khổ A4 (210×297mm) • Phông <strong>Times New Roman</strong> • Lề Trên 20mm – Dưới 20mm – Trái 30mm – Phải 15mm • Đánh số trang giữa lề trên (từ trang 2).</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btn-print-doc" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-light-primary text-white text-[13px] font-semibold hover:bg-brand-blue">
+              <span class="material-symbols-outlined text-[18px]">print</span>In / Xuất PDF (A4)
+            </button>
+            <button type="button" id="btn-download-word" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-light-outline-variant bg-white text-light-primary text-[13px] font-semibold hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]">description</span>Tải file Word (.doc)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-[12px]">
+          <div>
+            <label for="rpt-so" class="block font-semibold mb-1">Số, ký hiệu văn bản</label>
+            <input id="rpt-so" type="text" value="     /BC-UBND" class="w-full rounded-lg border border-light-outline-variant px-2.5 py-1.5 text-[12.5px] focus:border-light-primary focus:ring-0">
+          </div>
+          <div>
+            <label for="rpt-date" class="block font-semibold mb-1">Ngày ban hành</label>
+            <input id="rpt-date" type="date" value="2026-12-24" class="w-full rounded-lg border border-light-outline-variant px-2.5 py-1.5 text-[12.5px] focus:border-light-primary focus:ring-0">
+          </div>
+          <div>
+            <label for="rpt-to" class="block font-semibold mb-1">Kính gửi</label>
+            <input id="rpt-to" type="text" value="Sở Tài chính Thành phố Hồ Chí Minh" class="w-full rounded-lg border border-light-outline-variant px-2.5 py-1.5 text-[12.5px] focus:border-light-primary focus:ring-0">
+          </div>
+          <div>
+            <label for="rpt-subject" class="block font-semibold mb-1">Trích yếu báo cáo</label>
+            <input id="rpt-subject" type="text" value="Về tình hình thực hiện và giải ngân vốn đầu tư công năm 2027" class="w-full rounded-lg border border-light-outline-variant px-2.5 py-1.5 text-[12.5px] focus:border-light-primary focus:ring-0">
+          </div>
+          <div>
+            <label for="rpt-signer-title" class="block font-semibold mb-1">Chức danh người ký</label>
+            <select id="rpt-signer-title" class="w-full rounded-lg border border-light-outline-variant px-2.5 py-1.5 text-[12.5px] focus:border-light-primary focus:ring-0">
+              <option value="CHỦ TỊCH">CHỦ TỊCH</option>
+              <option value="KT. CHỦ TỊCH&#10;PHÓ CHỦ TỊCH">KT. CHỦ TỊCH / PHÓ CHỦ TỊCH</option>
+              <option value="TL. CHỦ TỊCH&#10;TRƯỞNG PHÒNG KTHTĐT">TL. CHỦ TỊCH / TRƯỞNG PHÒNG KTHTĐT</option>
+            </select>
+          </div>
+          <div>
+            <label for="rpt-signer-name" class="block font-semibold mb-1">Họ tên người ký</label>
+            <input id="rpt-signer-name" type="text" value="Đặng Minh Nguyên" class="w-full rounded-lg border border-light-outline-variant px-2.5 py-1.5 text-[12.5px] focus:border-light-primary focus:ring-0">
+          </div>
+          <div>
+            <label for="rpt-recipients" class="block font-semibold mb-1">Nơi nhận (mỗi dòng 1 cơ quan)</label>
+            <textarea id="rpt-recipients" rows="2" class="w-full rounded-lg border border-light-outline-variant px-2.5 py-1 text-[12px] focus:border-light-primary focus:ring-0">- Như trên;
+- Thường trực Đảng ủy, UBND phường;
+- Phòng KTHTĐT; Ban QLDA ĐTXD;
+- Lưu: VT, KTHTĐT.</textarea>
+          </div>
+          <div class="flex flex-col justify-center gap-2 pt-1">
+            <label class="inline-flex items-center gap-2 cursor-pointer"><input id="rpt-inc-appendix" type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary"><span>Kèm Phụ lục chi tiết 12 dự án (A4 ngang)</span></label>
+            <label class="inline-flex items-center gap-2 cursor-pointer"><input id="rpt-inc-milestones" type="checkbox" class="rounded text-light-primary focus:ring-light-primary"><span>Kèm cột Ghi chú / Vướng mắc hồ sơ</span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live A4 Preview Area -->
+      <div id="report-preview-wrap" class="bg-light-surface-container rounded-xl border border-light-outline-variant p-4 lg:p-6 overflow-x-auto">
+        <div id="report-document-root"></div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-light-outline-variant bg-white mt-4 no-print">
+      <div class="max-w-[1440px] mx-auto px-4 lg:px-6 py-3 flex flex-wrap justify-between gap-2 text-[12px] text-light-on-surface-variant">
+        <span>UBND Phường Bình Quới, TP. Hồ Chí Minh • Phòng KTHTĐT • Ban QLDA ĐTXD</span>
+        <span>Căn cứ: Công văn 2448/UBND-KTHTĐT ngày 24/12/2026 &amp; Nghị định 30/2020/NĐ-CP</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SLIDE-OVER DETAIL DRAWER -->
+  <div id="detail-drawer" class="hidden fixed inset-0 z-50 no-print" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div id="drawer-backdrop" class="drawer-backdrop absolute inset-0 bg-black/35 opacity-0"></div>
+    <aside id="drawer-panel" class="drawer-panel absolute right-0 top-0 bottom-0 w-full max-w-[600px] bg-white border-l border-light-outline-variant flex flex-col translate-x-full">
+      <div class="p-4 border-b border-light-outline-variant flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-1">
+            <span id="drawer-code" class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-light-surface-container text-light-primary border border-light-outline-variant"></span>
+            <span id="drawer-source-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container"></span>
+            <span id="drawer-status-badge"></span>
+          </div>
+          <h3 id="drawer-title" class="text-[16px] font-bold leading-snug"></h3>
+        </div>
+        <button type="button" id="btn-close-drawer" aria-label="Đóng chi tiết" class="p-1.5 rounded-lg hover:bg-light-surface-container"><span class="material-symbols-outlined text-[22px]">close</span></button>
+      </div>
+      <div id="drawer-content" class="flex-1 overflow-y-auto p-4 flex flex-col gap-4"></div>
+      <div class="p-4 border-t border-light-outline-variant bg-light-surface-container-low flex justify-between gap-2">
+        <button type="button" id="btn-drawer-close-2" class="px-4 py-2 rounded-lg border border-light-outline-variant bg-white text-[12px] font-semibold">Đóng</button>
+        <button type="button" id="btn-drawer-edit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-light-primary text-white text-[12px] font-semibold"><span class="material-symbols-outlined text-[16px]">edit</span>Cập nhật số liệu</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 no-print" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div id="confirm-backdrop" class="absolute inset-0 bg-black/35"></div>
+    <div class="relative bg-white border border-light-outline-variant rounded-xl max-w-md w-full p-5 flex flex-col gap-4 shadow-lg">
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-[24px] text-light-error shrink-0">warning</span>
+        <div><h3 id="confirm-title" class="text-[15.5px] font-semibold"></h3><p id="confirm-message" class="text-[12.5px] text-light-on-surface-variant mt-1"></p></div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="confirm-cancel" class="px-3.5 py-1.5 rounded-lg border border-light-outline-variant text-[12px] font-semibold">Hủy</button>
+        <button type="button" id="confirm-ok" class="px-3.5 py-1.5 rounded-lg bg-light-error text-white text-[12px] font-semibold">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-sm pointer-events-none no-print"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* =================== 1. DỮ LIỆU GỐC CÔNG VĂN 2448 =================== */
+    const STORAGE_KEY = 'binhquoi_dtc_2027_v2';
+    const CITY_TARGETS = {
+      months: [6.7, 13.3, 20.0, 28.3, 36.7, 45.0, 55.0, 65.0, 75.0, 83.3, 91.7, 100.0],
+      quarters: [20.0, 45.0, 75.0, 100.0],
+    };
+    const SOURCES = {
+      muc_tieu:     { key: 'muc_tieu',     label: 'NS Thành phố bổ sung có mục tiêu', shortLabel: 'BS mục tiêu',  color: '#00346F' },
+      can_doi:      { key: 'can_doi',      label: 'NS Thành phố bổ sung cân đối',     shortLabel: 'BS cân đối',   color: '#255DAD' },
+      ngan_sach_tp: { key: 'ngan_sach_tp', label: 'NS Thành phố',                     shortLabel: 'NS Thành phố', color: '#4E5F7F' },
+    };
+
+    const BASE_PROJECTS = [
+      {
+        id:'DA01', stt:1, maSTC:'8209757', source:'muc_tieu', category:'Chuyển tiếp',
+        name:'Nâng cấp các tuyến đường, hẻm: đường Lô S, đường Lô N, hẻm 140 đường Bình Quới và hẻm 1 đường Thanh Đa (đoạn trước trường THCS Thanh Đa)',
+        shortName:'Hẻm Lô S, Lô N, hẻm 140 BQ & hẻm 1 TĐ', plan2027:100,
+        planMonths:[0,0,100,100,100,100,100,100,100,100,100,100], finishMonth:3, finishQuarter:'Q1',
+        linhVuc:'Giao thông', loaiKhoan:'280-292', nhom:'C', qdDauTu:'1345/QĐ-UBND ngày 26/8/2026',
+        tmdt:4863, thoiGian:'2026-2027', khTrungHan:8549, gn2026:4600,
+        quyMo:'Nâng cấp mặt đường & vỉa hè (~750m, rộng TB 3,9–7,5m), cấp IV.',
+        assessment:'Thanh toán giá trị còn lại sau quyết toán; phê duyệt QT T2/2027, GN 100% T3/2027.',
+        milestones:[['T1','Hoàn thiện HS quyết toán (31/1)'],['T2','Thẩm tra, phê duyệt QT (28/2)'],['T3','Thanh toán GN 100% (31/3)'],['T4','Tất toán, lưu trữ HS (30/4)']],
+      },
+      {
+        id:'DA02', stt:2, maSTC:'8201880', source:'muc_tieu', category:'Khởi công mới',
+        name:'Sửa chữa, xây dựng Trung tâm hành chính phường Bình Quới',
+        shortName:'Trung tâm hành chính phường', plan2027:21500,
+        planMonths:[7800,8500,8900,9400,10400,11400,13500,15500,17500,19500,21500,21500], finishMonth:11, finishQuarter:'Q4',
+        linhVuc:'Hành chính công', loaiKhoan:'340-341', nhom:'C', qdDauTu:'2083/QĐ-UBND KTHTĐT ngày 26/11/2026',
+        tmdt:30548, thoiGian:'2026-2028', khTrungHan:30548, gn2026:1500,
+        quyMo:'Xây dựng kết hợp cải tạo sửa chữa, quy mô 4 tầng.',
+        assessment:'Khởi công 20/02/2027, nghiệm thu bàn giao 17/9/2027, GN 100% T11/2027.',
+        milestones:[['T1','Chọn nhà thầu, ký HĐ, tạm ứng'],['T2','Khởi công 20/02/2027'],['T3–T8','Thi công & lắp thang máy/thiết bị'],['T9','Nghiệm thu bàn giao 17/9/2027'],['T10–T11','Kiểm toán, GN 100% (30/11)'],['T12–T1/28','Quyết toán dự án']],
+      },
+      {
+        id:'DA03', stt:3, maSTC:'8201879', source:'muc_tieu', category:'Khởi công mới',
+        name:'Xây dựng mới Trạm Y tế phường Bình Quới',
+        shortName:'Trạm Y tế phường Bình Quới', plan2027:33000,
+        planMonths:[14000,14500,15000,16000,17000,19000,21000,24000,27000,30000,33000,33000], finishMonth:11, finishQuarter:'Q4',
+        linhVuc:'Y tế', loaiKhoan:'130-139', nhom:'C', qdDauTu:'2035/QĐ-UBND ngày 12/11/2026',
+        tmdt:54323, thoiGian:'2026-2028', khTrungHan:54323, gn2026:2100,
+        quyMo:'Xây dựng mới trạm y tế quy mô hầm + 5 tầng.',
+        assessment:'Cần đảm bảo GN 14.000 tr trong T1/2027; khởi công T2, hoàn thành T9, GN 100% T11/2027.',
+        milestones:[['T1','Duyệt TKBVTC, chọn NT, ký HĐ & tạm ứng 14 tỷ'],['T2','Bàn giao MB, khởi công'],['T3–T8','Thi công hầm, thân 5 tầng, thiết bị'],['T9','Nghiệm thu bàn giao (30/9)'],['T10–T11','Kiểm toán, GN 100% (30/11)'],['T12–T1/28','Quyết toán dự án']],
+      },
+      {
+        id:'DA04', stt:4, maSTC:'', source:'muc_tieu', category:'Chuẩn bị đầu tư',
+        name:'Xây dựng mới Trường Tiểu học Bình Quới',
+        shortName:'Trường Tiểu học Bình Quới (CBĐT)', plan2027:1000,
+        planMonths:[0,0,0,0,0,0,0,1000,1000,1000,1000,1000], finishMonth:8, finishQuarter:'Q3',
+        linhVuc:'Giáo dục, đào tạo', loaiKhoan:'070', nhom:'—', qdDauTu:'Đang chuẩn bị đầu tư',
+        tmdt:85230, thoiGian:'2027-2029', khTrungHan:85230, gn2026:0,
+        quyMo:'Nhiệm vụ chuẩn bị đầu tư xây dựng mới trường tiểu học.',
+        assessment:'Thực hiện thủ tục CBĐT T1–T7, GN 100% (1.000 tr) trong T8/2027.',
+        milestones:[['T1–T7','Lập chủ trương & thủ tục CBĐT'],['T8','Thanh toán chi phí CBĐT – GN 100% (31/8)']],
+      },
+      {
+        id:'DA05', stt:5, maSTC:'8229168', source:'can_doi', category:'Khởi công mới',
+        name:'Nâng cấp, cải tạo Khối nhà HĐND-UBND phường Bình Quới',
+        shortName:'Khối nhà HĐND-UBND phường', plan2027:12500,
+        planMonths:[3500,4000,4500,6000,8000,10000,12500,12500,12500,12500,12500,12500], finishMonth:7, finishQuarter:'Q3',
+        linhVuc:'Hành chính công', loaiKhoan:'340-341', nhom:'C', qdDauTu:'2301/QĐ-UBND ngày 22/12/2026',
+        tmdt:14000, thoiGian:'2026-2028', khTrungHan:14000, gn2026:60,
+        quyMo:'Nâng cấp, cải tạo khối nhà HĐND-UBND phường.',
+        assessment:'Khởi công T2/2027, hoàn thành T6/2027, GN 100% T7/2027.',
+        milestones:[['T1','Duyệt KHLCNT, ký HĐ, tạm ứng'],['T2','Bàn giao MB, khởi công'],['T3–T5','Thi công cải tạo, MEP, PCCC'],['T6','Nghiệm thu bàn giao (30/6)'],['T7','Thanh toán KLHT – GN 100% (31/7)'],['T8–T12','Kiểm toán, quyết toán']],
+      },
+      {
+        id:'DA06', stt:6, maSTC:'8240387', source:'can_doi', category:'Khởi công mới',
+        name:'Đầu tư cơ sở vật chất, trang thiết bị văn phòng phường Bình Quới',
+        shortName:'CSVC, trang thiết bị văn phòng', plan2027:3500,
+        planMonths:[0,0,200,200,200,200,200,1600,3500,3500,3500,3500], finishMonth:9, finishQuarter:'Q3',
+        linhVuc:'Hành chính công', loaiKhoan:'340-341', nhom:'C', qdDauTu:'Chưa ban hành QĐ',
+        tmdt:5000, thoiGian:'2026-2028', khTrungHan:5000, gn2026:0,
+        quyMo:'Đầu tư cơ sở vật chất, trang thiết bị văn phòng.',
+        assessment:'LCNT T7/2027, lắp đặt & GN 100% T9/2027 đồng bộ bàn giao TTHC phường.',
+        milestones:[['T1–T3','Lập, duyệt BCKT-KT & ĐMKT-KT'],['T4–T6','KHLCNT, E-HSMT, chấm thầu'],['T7','Ký HĐ cung cấp thiết bị'],['T8','Cung cấp, lắp đặt thiết bị'],['T9','Nghiệm thu, GN 100% (30/9)'],['T10–T1/28','Quyết toán']],
+      },
+      {
+        id:'DA07', stt:7, maSTC:'8229164', source:'can_doi', category:'Khởi công mới',
+        name:'Sửa chữa, cải tạo Trung tâm Cung ứng Dịch vụ công phường Bình Quới',
+        shortName:'TT Cung ứng Dịch vụ công', plan2027:11000,
+        planMonths:[3000,3000,5000,7000,10000,11000,11000,11000,11000,11000,11000,11000], finishMonth:6, finishQuarter:'Q2',
+        linhVuc:'Hành chính công', loaiKhoan:'340-341', nhom:'C', qdDauTu:'Chưa ban hành QĐ',
+        tmdt:13000, thoiGian:'2026-2028', khTrungHan:13000, gn2026:130,
+        quyMo:'Sửa chữa, cải tạo Trung tâm Cung ứng Dịch vụ công phường.',
+        assessment:'Khởi công T1/2027, nghiệm thu bàn giao và GN 100% trong T6/2027.',
+        milestones:[['T1','Chọn NT, khởi công (31/1)'],['T2–T4','Thi công, thanh toán từng đợt'],['T5','Lập HS quyết toán'],['T6','GN 100%, trình duyệt QT (30/6)']],
+      },
+      {
+        id:'DA08', stt:8, maSTC:'8241823', source:'can_doi', category:'Khởi công mới',
+        name:'Nâng cấp, cải tạo Trường Mầm non Bình Quới',
+        shortName:'Trường Mầm non Bình Quới', plan2027:4000,
+        planMonths:[0,0,500,500,500,2500,2500,4000,4000,4000,4000,4000], finishMonth:8, finishQuarter:'Q3',
+        linhVuc:'Giáo dục, đào tạo', loaiKhoan:'—', nhom:'C', qdDauTu:'Chưa ban hành QĐ',
+        tmdt:10878, thoiGian:'2026-2028', khTrungHan:10878, gn2026:0,
+        quyMo:'Nâng cấp, cải tạo Trường Mầm non Bình Quới.',
+        assessment:'Hoàn tất thủ tục trước hè, khởi công T6/2027, GN 100% T8/2027.',
+        milestones:[['T1–T3','Lập, duyệt BCKT-KT'],['T4–T5','KHLCNT, E-HSMT, chọn NT'],['T6','Ký HĐ, tạm ứng, khởi công'],['T7','Thi công cải tạo'],['T8','Bàn giao trước năm học mới, GN 100% (31/8)'],['T9–T1/28','Quyết toán']],
+      },
+      {
+        id:'DA09', stt:9, maSTC:'8236522', source:'can_doi', category:'Khởi công mới',
+        name:'Nâng cấp các tuyến đường, hẻm: đường mặt lẻ các Lô A - B - E - G - J - K - L, đường Lô BD - D - F - U, đường quanh Lô H, phường Bình Quới',
+        shortName:'Đường mặt lẻ Lô A–L, BD–U, quanh Lô H', plan2027:6000,
+        planMonths:[0,0,2000,3000,4000,5000,6000,6000,6000,6000,6000,6000], finishMonth:7, finishQuarter:'Q3',
+        linhVuc:'Giao thông', loaiKhoan:'280-292', nhom:'C', qdDauTu:'Chưa ban hành QĐ',
+        tmdt:8700, thoiGian:'2026-2028', khTrungHan:8700, gn2026:100,
+        quyMo:'Nâng cấp các tuyến đường, hẻm lô A-B-E-G-J-K-L, BD-D-F-U, quanh Lô H.',
+        assessment:'Khởi công T3/2027, thi công cuốn chiếu từng tuyến, GN 100% T7/2027.',
+        milestones:[['T1–T2','Lập, duyệt BCKT-KT'],['T3','Chọn NT, khởi công (31/3)'],['T4–T6','Thi công cuốn chiếu, thanh toán KLHT'],['T7','GN 100% (31/7)'],['T8–T10','Nghiệm thu, quyết toán']],
+      },
+      {
+        id:'DA10', stt:10, maSTC:'8236139', source:'can_doi', category:'Khởi công mới',
+        name:'Cải tạo mương thoát nước hiện hữu hẻm 386 Bình Quới, phường Bình Quới',
+        shortName:'Mương thoát nước hẻm 386 Bình Quới', plan2027:2000,
+        planMonths:[0,0,200,700,1200,2000,2000,2000,2000,2000,2000,2000], finishMonth:6, finishQuarter:'Q2',
+        linhVuc:'Giao thông', loaiKhoan:'280-292', nhom:'C', qdDauTu:'Chưa ban hành QĐ',
+        tmdt:2800, thoiGian:'2026-2028', khTrungHan:2800, gn2026:10,
+        quyMo:'Cải tạo mương thoát nước hiện hữu hẻm 386 Bình Quới.',
+        assessment:'Khởi công T3/2027, hoàn thành và GN 100% trong T6/2027.',
+        milestones:[['T1–T2','Lập, duyệt BCKT-KT'],['T3','Chọn NT, khởi công'],['T4–T5','Thi công cải tạo mương'],['T6','GN 100%, lập HS quyết toán (30/6)']],
+      },
+      {
+        id:'DA11', stt:11, maSTC:'8111395', source:'ngan_sach_tp', category:'Khởi công mới',
+        name:'Xây dựng mới Trường THCS Thanh Đa, phường Bình Quới',
+        shortName:'Trường THCS Thanh Đa', plan2027:50000,
+        planMonths:[0,0,3000,3000,19000,19000,24000,29000,35000,40000,45000,50000], finishMonth:12, finishQuarter:'Q4',
+        linhVuc:'Giáo dục, đào tạo', loaiKhoan:'—', nhom:'B', qdDauTu:'Chưa ban hành QĐ',
+        tmdt:89965, thoiGian:'2026-2028', khTrungHan:89965, gn2026:1950,
+        quyMo:'Xây dựng mới 24 phòng học và các phòng chức năng.',
+        assessment:'LCNT 5 tháng đầu năm; bàn giao MB & khởi công T6/2027 (phụ thuộc bố trí học tạm); GN 100% T12/2027.',
+        milestones:[['T1','Thẩm định BCNCKT, duyệt DA'],['T2','KHLCNT, lập TKBVTC'],['T3','Duyệt TKBVTC-DT, lập E-HSMT'],['T4','Địa điểm học tạm, duyệt E-HSMT'],['T5','Duyệt KQLCNT, ký HĐ, tạm ứng'],['T6','Bàn giao MB, khởi công (30/6)'],['T7–T11','Thi công cọc, móng, thân, kỹ thuật'],['T12','GN 100% kế hoạch 2027 (31/12)']],
+      },
+      {
+        id:'DA12', stt:12, maSTC:'', source:'ngan_sach_tp', category:'Chuẩn bị đầu tư',
+        name:'Cải tạo rạch nhánh kênh Thanh Đa',
+        shortName:'Rạch nhánh kênh Thanh Đa (CBĐT)', plan2027:50,
+        planMonths:[0,0,0,0,0,0,0,50,50,50,50,50], finishMonth:8, finishQuarter:'Q3',
+        linhVuc:'Giao thông', loaiKhoan:'—', nhom:'C', qdDauTu:'Đang chuẩn bị đầu tư',
+        tmdt:null, thoiGian:'2026-2028', khTrungHan:132934, gn2026:0,
+        quyMo:'Nhiệm vụ chuẩn bị đầu tư cải tạo rạch nhánh kênh Thanh Đa (KH TH 132.934 tr).',
+        assessment:'Lập chủ trương & CBĐT từ T1–T7, GN 100% (50 tr) trong T8/2027.',
+        milestones:[['T1–T7','Lập chủ trương & thủ tục CBĐT'],['T8','Thanh toán chi phí CBĐT – GN 100% (31/8)']],
+      },
+    ];
+
+    /* =================== 2. STATE & HELPERS =================== */
+    function defaultState() {
+      const actuals = {}, notes = {}, planOverrides = {};
+      BASE_PROJECTS.forEach(p => { actuals[p.id] = Array(12).fill(null); notes[p.id] = ''; planOverrides[p.id] = p.plan2027; });
+      return {
+        selectedMonth: 3, viewMode: 'plan', curveMode: 'month',
+        srcBarFilter: 'all', tblFilterSrc: 'all', tblFilterCat: 'all', tblFilterStatus: 'all', tblSearch: '',
+        manualEntryType: 'cumulative',
+        actuals, notes, planOverrides, history: [], lastUpdated: null,
+        gsheet: { sheetUrl: '', webAppUrl: '', autoPush: false, lastSync: null },
+      };
+    }
+
+    function loadState() {
+      const d = defaultState();
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (!s || typeof s !== 'object') return d;
+        BASE_PROJECTS.forEach(p => {
+          if (Array.isArray(s.actuals?.[p.id]) && s.actuals[p.id].length === 12) {
+            d.actuals[p.id] = s.actuals[p.id].map(v => (v === null || v === '' || !isFinite(Number(v))) ? null : Math.max(0, Number(v)));
+          }
+          if (typeof s.notes?.[p.id] === 'string') d.notes[p.id] = s.notes[p.id];
+          if (typeof s.planOverrides?.[p.id] === 'number' && isFinite(s.planOverrides[p.id]) && s.planOverrides[p.id] >= 0) {
+            d.planOverrides[p.id] = s.planOverrides[p.id];
+          }
+        });
+        const sm = Number(s.selectedMonth);
+        if (Number.isInteger(sm) && sm >= 1 && sm <= 12) d.selectedMonth = sm;
+        if (s.viewMode === 'actual' || s.viewMode === 'plan') d.viewMode = s.viewMode;
+        if (Array.isArray(s.history)) d.history = s.history.slice(0, 40);
+        if (typeof s.lastUpdated === 'string') d.lastUpdated = s.lastUpdated;
+        if (s.gsheet && typeof s.gsheet === 'object') {
+          d.gsheet = {
+            sheetUrl: typeof s.gsheet.sheetUrl === 'string' ? s.gsheet.sheetUrl : '',
+            webAppUrl: typeof s.gsheet.webAppUrl === 'string' ? s.gsheet.webAppUrl : '',
+            autoPush: Boolean(s.gsheet.autoPush),
+            lastSync: typeof s.gsheet.lastSync === 'string' ? s.gsheet.lastSync : null,
+          };
+        }
+      } catch (e) { console.warn('Không thể đọc localStorage:', e); }
+      return d;
+    }
+
+    let state = loadState();
+    let currentDrawerProjId = null;
+    let pendingImportPayload = null;
+    let confirmCallback = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          selectedMonth: state.selectedMonth, viewMode: state.viewMode,
+          actuals: state.actuals, notes: state.notes, planOverrides: state.planOverrides,
+          history: state.history, lastUpdated: state.lastUpdated, gsheet: state.gsheet,
+        }));
+      } catch (e) { showToast('Không thể lưu dữ liệu vào trình duyệt (localStorage).', 'error'); }
+    }
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const normStr = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    const round2 = (n) => Math.round(n * 100) / 100;
+    const fmtTr = (v, d) => (v === null || v === undefined || !isFinite(Number(v))) ? '—' : Number(v).toLocaleString('vi-VN', { minimumFractionDigits: d ?? (Math.abs(Number(v) - Math.round(Number(v))) < 0.005 ? 0 : 2), maximumFractionDigits: d ?? 2 });
+    const fmtTy = (vTr) => {
+      const ty = Number(vTr || 0) / 1000;
+      return ty.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: (ty > 0 && ty < 0.1) ? 3 : 2 }) + ' tỷ';
+    };
+    const fmtPct = (p, d = 1) => (!isFinite(Number(p)) ? 0 : Number(p)).toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d }) + '%';
+    const monthLabel = (m) => ({ 3:'Quý I (T3/2027)', 6:'Quý II (T6/2027)', 9:'Quý III (T9/2027)', 12:'Quý IV (T12/2027)' }[m] || `Tháng ${String(m).padStart(2,'0')}/2027`);
+
+    function parseVnNumber(raw) {
+      if (raw === null || raw === undefined) return null;
+      if (typeof raw === 'number') return isFinite(raw) ? raw : null;
+      let s = String(raw).trim();
+      if (!s || s === '-' || s === '—') return null;
+      s = s.replace(/\s*(triệu|tr|đồng|đ|vnd|%)\s*/gi, '').replace(/\s+/g, '');
+      if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');
+      else if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '');
+      else if (s.includes(',') && !s.includes('.')) s = s.replace(',', '.');
+      const n = Number(s);
+      return isFinite(n) ? n : NaN;
+    }
+
+    const getPlanYr = (p) => state.planOverrides[p.id] ?? p.plan2027;
+    const getPlanM = (p, m) => p.plan2027 ? round2(p.planMonths[m - 1] * getPlanYr(p) / p.plan2027) : 0;
+    const getActM = (pid, m) => {
+      const a = state.actuals[pid] || [];
+      if (a[m - 1] !== null && a[m - 1] !== undefined) return { value: a[m - 1], sourceMonth: m, isCarry: false };
+      for (let i = m - 2; i >= 0; i--) if (a[i] !== null && a[i] !== undefined) return { value: a[i], sourceMonth: i + 1, isCarry: true };
+      return { value: null, sourceMonth: null, isCarry: false };
+    };
+    const hasActual = () => BASE_PROJECTS.some(p => state.actuals[p.id].some(v => v !== null));
+    const latestMonth = () => { for (let m = 12; m >= 1; m--) if (BASE_PROJECTS.some(p => state.actuals[p.id][m - 1] !== null)) return m; return null; };
+    const sumPlanYr = (src = 'all') => BASE_PROJECTS.filter(p => src === 'all' || p.source === src).reduce((s, p) => s + getPlanYr(p), 0);
+    const sumPlanM = (m, src = 'all') => BASE_PROJECTS.filter(p => src === 'all' || p.source === src).reduce((s, p) => s + getPlanM(p, m), 0);
+    const sumActM = (m, src = 'all') => BASE_PROJECTS.filter(p => src === 'all' || p.source === src).reduce((s, p) => s + (getActM(p.id, m).value ?? 0), 0);
+
+    function getStatus(p, m) {
+      const pm = getPlanM(p, m), py = getPlanYr(p), ao = getActM(p.id, m);
+      if (state.viewMode === 'plan' || !hasActual()) {
+        if (pm >= py - 0.01 && py > 0) return { key:'success', label:`Xong ${p.finishQuarter}`, cls:'bg-status-success-container text-on-status-success-container', icon:'check_circle' };
+        if (pm === 0) return { key:'pending', label:'Chưa đến kỳ', cls:'bg-light-surface-container text-light-on-surface-variant', icon:'schedule' };
+        return { key:'success', label:'Đúng KH', cls:'bg-light-secondary-container text-light-on-secondary-container', icon:'event_available' };
+      }
+      if (pm <= 0) return (ao.value ?? 0) > 0
+        ? { key:'success', label:'Vượt KH', cls:'bg-status-success-container text-on-status-success-container', icon:'trending_up' }
+        : { key:'pending', label:'Chưa đến kỳ', cls:'bg-light-surface-container text-light-on-surface-variant', icon:'schedule' };
+      const r = (ao.value ?? 0) / pm;
+      if (r >= 0.999) return { key:'success', label: r > 1.005 ? 'Vượt KH' : 'Đạt KH', cls:'bg-status-success-container text-on-status-success-container', icon:'check_circle' };
+      if (r >= 0.8) return { key:'warning', label:'Đôn đốc HS', cls:'bg-status-warning-container text-on-status-warning-container', icon:'schedule' };
+      return { key:'error', label:'Báo động', cls:'bg-light-error-container text-light-on-error-container', icon:'error' };
+    }
+
+    function showToast(msg, type = 'success') {
+      const el = document.createElement('div');
+      const bg = { success:'bg-status-success', warning:'bg-status-warning', error:'bg-light-error', info:'bg-light-primary' }[type] || 'bg-light-primary';
+      const ic = { success:'check_circle', warning:'warning', error:'error', info:'info' }[type] || 'info';
+      el.className = `pointer-events-auto flex items-center gap-2 px-4 py-2.5 rounded-lg text-white text-[12.5px] font-medium shadow-md transition-opacity duration-200 ${bg}`;
+      el.innerHTML = `<span class="material-symbols-outlined text-[18px]">${ic}</span><span>${esc(msg)}</span>`;
+      $('toast-container').appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 3400);
+    }
+
+    function openConfirm(title, msg, cb) {
+      $('confirm-title').textContent = title;
+      $('confirm-message').textContent = msg;
+      confirmCallback = cb;
+      $('confirm-modal').classList.remove('hidden');
+    }
+
+    function addHistory(method, period, summary) {
+      state.lastUpdated = new Date().toISOString();
+      state.history.unshift({ ts: new Date().toLocaleString('vi-VN'), method, period, summary });
+      state.history = state.history.slice(0, 40);
+    }
+
+    function updateGsPill() {
+      const connected = Boolean(state.gsheet.webAppUrl || state.gsheet.sheetUrl);
+      $('gs-status-dot').className = `w-2 h-2 rounded-full ${connected ? 'bg-status-success' : 'bg-light-outline'}`;
+      $('gs-status-text').textContent = connected ? (state.gsheet.webAppUrl ? 'Sheets: API 2 chiều' : 'Sheets: Chỉ đọc') : 'Sheets: Chưa nối';
+    }
+
+    /* =================== 3. ĐIỀU HƯỚNG TRANG =================== */
+    function switchPage(page) {
+      ['dashboard', 'import', 'report'].forEach(p => $(`view-${p}`).classList.toggle('hidden', p !== page));
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const act = b.dataset.page === page;
+        b.setAttribute('aria-selected', String(act));
+        b.className = `nav-btn flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-[13px] font-semibold relative transition-colors ${act ? 'bg-light-primary text-white' : 'text-light-on-surface-variant hover:text-light-on-surface'}`;
+      });
+      if (page === 'dashboard') renderDashboard();
+      if (page === 'import') renderImportPage();
+      if (page === 'report') renderReport();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchImpTab(tab) {
+      ['file', 'manual', 'gsheet', 'plan'].forEach(k => $(`imp-panel-${k}`).classList.toggle('hidden', k !== tab));
+      document.querySelectorAll('.imp-tab').forEach(b => {
+        const act = b.dataset.impTab === tab;
+        b.className = `imp-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded text-[13px] font-semibold ${act ? 'bg-light-primary text-white' : 'text-light-on-surface-variant hover:text-light-on-surface'}`;
+      });
+      if (tab === 'manual') renderManualTable();
+      if (tab === 'gsheet') renderGsheetPanel();
+      if (tab === 'plan') { renderPlanAdjust(); renderHistory(); }
+    }
+
+    /* =================== 4. RENDER DASHBOARD =================== */
+    function renderDashboard() {
+      const m = state.selectedMonth, any = hasActual(), lm = latestMonth(), isAct = state.viewMode === 'actual' && any;
+      const totYr = sumPlanYr(), totPlanM = sumPlanM(m), totActM = sumActM(m);
+      const pctPlanM = totYr ? totPlanM / totYr * 100 : 0;
+      const pctActM = totYr ? totActM / totYr * 100 : 0;
+      const cityT = CITY_TARGETS.months[m - 1];
+      const isCarryPeriod = isAct && lm !== null && m > lm;
+
+      $('select-month').value = String(m);
+      $('header-sub-summary').textContent = `Theo dõi giải ngân vốn đầu tư công • 12 dự án, nhiệm vụ • Tổng vốn ${fmtTy(totYr)} đồng`;
+      $('nav-data-dot').classList.toggle('hidden', !any);
+      updateGsPill();
+
+      $('mode-plan').className = `px-2.5 py-1 rounded text-[11px] font-semibold ${state.viewMode === 'plan' ? 'bg-light-primary text-white' : 'text-light-on-surface-variant'}`;
+      $('mode-actual').className = `px-2.5 py-1 rounded text-[11px] font-semibold ${state.viewMode === 'actual' ? 'bg-light-primary text-white' : 'text-light-on-surface-variant'}`;
+
+      const bn = $('dashboard-banner');
+      if (!any) {
+        bn.className = 'rounded-xl border px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 bg-light-secondary-container/40 border-light-outline-variant';
+        $('dashboard-banner-text').innerHTML = `Đang hiển thị <strong>Kế hoạch 2027 (CV 2448)</strong>. Chưa có thực tế — vào <strong>Nhập số liệu</strong> để import Excel/CSV, đồng bộ Google Sheets hoặc nạp mẫu thử.`;
+      } else {
+        bn.className = 'rounded-xl border px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 bg-status-success-container/50 border-status-success/40';
+        $('dashboard-banner-text').innerHTML = `Đã có số liệu thực tế (mới nhất: <strong>T${String(lm).padStart(2,'0')}/2027</strong>). ${isAct ? `Đang so sánh <strong>Thực tế vs Kế hoạch CV 2448</strong>${isCarryPeriod ? ` <span class="text-status-warning font-semibold">(kỳ T${m} đang kế thừa số liệu T${lm})</span>` : ''}.` : 'Đang xem <strong>Kế hoạch CV 2448</strong>.'}`;
+      }
+
+      // KPI 1 & 2
+      $('kpi-total-ty').textContent = fmtTy(totYr);
+      $('kpi-total-sub').textContent = `${fmtTr(totYr)} tr đ • 1 CT • 9 KCM • 2 CBĐT`;
+      if (isAct) {
+        const diff = totActM - totPlanM;
+        const ok = pctActM >= pctPlanM - 0.05, warn = pctActM >= pctPlanM * 0.8;
+        const tc = ok ? 'text-status-success' : (warn ? 'text-status-warning' : 'text-light-error');
+        const bc = ok ? 'bg-status-success' : (warn ? 'bg-status-warning' : 'bg-light-error');
+        $('kpi-period-label').textContent = `Thực tế lũy kế ${monthLabel(m)}${isCarryPeriod ? ` (từ T${lm})` : ''}`;
+        $('kpi-period-pct').textContent = fmtPct(pctActM);
+        $('kpi-period-pct').className = `text-[32px] font-bold leading-tight tabular-nums ${tc}`;
+        $('kpi-period-icon').className = `material-symbols-outlined text-[20px] ${tc}`;
+        $('kpi-period-amt').textContent = `${fmtTy(totActM)} đ`;
+        $('kpi-period-bar').style.width = `${Math.min(100, pctActM)}%`;
+        $('kpi-period-bar').className = `h-full rounded-full transition-all duration-200 ${bc}`;
+        $('kpi-period-marker').style.left = `${Math.min(100, pctPlanM)}%`;
+        $('kpi-period-note').textContent = `KH kỳ: ${fmtPct(pctPlanM)} (${fmtTr(totPlanM)} tr) • ${diff >= 0 ? '+' : ''}${fmtTr(diff)} tr`;
+      } else {
+        const gap = pctPlanM - cityT;
+        $('kpi-period-label').textContent = `KH lũy kế ${monthLabel(m)}`;
+        $('kpi-period-pct').textContent = fmtPct(pctPlanM);
+        $('kpi-period-pct').className = 'text-[32px] font-bold leading-tight text-light-primary tabular-nums';
+        $('kpi-period-icon').className = 'material-symbols-outlined text-[20px] text-light-primary';
+        $('kpi-period-amt').textContent = `${fmtTy(totPlanM)} đ`;
+        $('kpi-period-bar').style.width = `${Math.min(100, pctPlanM)}%`;
+        $('kpi-period-bar').className = 'h-full rounded-full transition-all duration-200 bg-light-primary';
+        $('kpi-period-marker').style.left = `${Math.min(100, cityT)}%`;
+        $('kpi-period-note').textContent = `Chỉ tiêu TP: ${m % 3 === 0 ? '≥' : '~'}${fmtPct(cityT)} (${gap >= 0 ? '+' : ''}${fmtPct(gap)})`;
+      }
+
+      // KPI 4
+      let cG = 0, cY = 0, cR = 0;
+      BASE_PROJECTS.forEach(p => { const k = getStatus(p, m).key; if (k === 'success') cG++; else if (k === 'warning') cY++; else if (k === 'error') cR++; });
+      $('kpi-cnt-green').textContent = cG;
+      $('kpi-cnt-yellow').textContent = cY;
+      $('kpi-cnt-red').textContent = cR;
+      $('kpi-lbl-green').textContent = isAct ? 'Đạt KH' : 'Đúng KH';
+      $('kpi-alert-note').textContent = isAct ? `So với KH CV 2448 tại ${monthLabel(m)}` : 'Hoàn thành: 1 Q1 • 2 Q2 • 6 Q3 • 3 Q4';
+
+      renderSourcesPanel();
+      renderQuarterChart();
+      renderSCurveAndSim();
+      renderRoadmap();
+      renderProjectTable();
+    }
+
+    function renderSourcesPanel() {
+      const m = state.selectedMonth, isAct = state.viewMode === 'actual' && hasActual();
+      $('sources-summary-grid').innerHTML = Object.values(SOURCES).map(src => {
+        const pYr = sumPlanYr(src.key), pM = sumPlanM(m, src.key), aM = sumActM(m, src.key);
+        const val = isAct ? aM : pM, pct = pYr ? val / pYr * 100 : 0, pctP = pYr ? pM / pYr * 100 : 0;
+        const cnt = BASE_PROJECTS.filter(p => p.source === src.key).length;
+        const col = isAct ? (aM >= pM * 0.999 ? '#0E7C47' : (aM >= pM * 0.8 ? '#B45309' : '#BA1A1A')) : src.color;
+        return `<div class="rounded-lg border border-light-outline-variant bg-light-surface-container-low p-3 flex flex-col gap-1.5">
+          <div class="flex justify-between gap-1 text-[11px] font-semibold">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm" style="background:${src.color}"></span>${esc(src.shortLabel)} (${cnt})</span>
+            <span class="font-mono tabular-nums" style="color:${col}">${fmtPct(pct)}</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden relative">
+            <div class="h-full rounded-full" style="width:${Math.min(100, pct)}%;background:${col}"></div>
+            ${isAct ? `<div class="absolute top-0 bottom-0 w-0.5 bg-light-on-surface" style="left:${Math.min(100, pctP)}%"></div>` : ''}
+          </div>
+          <div class="flex justify-between text-[10.5px] font-mono text-light-on-surface-variant tabular-nums"><span>${fmtTr(val)}/${fmtTr(pYr)} tr</span><span>${isAct ? 'KH ' + fmtPct(pctP) : fmtTy(pYr)}</span></div>
+        </div>`;
+      }).join('');
+
+      const list = BASE_PROJECTS.filter(p => state.srcBarFilter === 'all' || p.source === state.srcBarFilter);
+      const c = $('source-bars-container');
+      c.innerHTML = list.map(p => {
+        const pYr = getPlanYr(p), pM = getPlanM(p, m), aM = getActM(p.id, m).value ?? 0;
+        const v = isAct ? aM : pM, pct = pYr ? v / pYr * 100 : 0, pctP = pYr ? pM / pYr * 100 : 0;
+        const st = getStatus(p, m);
+        const col = isAct ? ({ success:'#0E7C47', warning:'#B45309', error:'#BA1A1A' }[st.key] || '#94A3B8') : SOURCES[p.source].color;
+        const tc = isAct ? ({ success:'text-status-success', warning:'text-status-warning', error:'text-light-error' }[st.key] || 'text-light-on-surface-variant') : 'text-light-on-surface';
+        return `<div class="flex flex-col gap-1 cursor-pointer group" data-open-drawer="${p.id}">
+          <div class="flex justify-between gap-2 text-[12px]">
+            <span class="truncate group-hover:text-light-primary flex items-center gap-1.5"><span class="w-2 h-2 rounded-full shrink-0" style="background:${SOURCES[p.source].color}"></span>${p.stt}. ${esc(p.shortName)}</span>
+            <span class="font-mono text-[11.5px] font-semibold shrink-0 tabular-nums ${tc}">${fmtPct(pct)} <span class="font-normal text-light-on-surface-variant">(${fmtTr(v)}/${fmtTr(pYr)})</span></span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden relative">
+            <div class="h-full rounded-full" style="width:${Math.min(100, pct)}%;background:${col}"></div>
+            ${isAct && pctP > 0 ? `<div class="absolute top-0 bottom-0 w-0.5 bg-light-on-surface" style="left:${Math.min(100, pctP)}%"></div>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+      c.querySelectorAll('[data-open-drawer]').forEach(el => el.addEventListener('click', () => openDrawer(el.dataset.openDrawer)));
+    }
+
+    function renderQuarterChart() {
+      const isAct = state.viewMode === 'actual' && hasActual();
+      const qM = [3, 6, 9, 12], qL = ['Quý I', 'Quý II', 'Quý III', 'Quý IV'];
+      const sk = ['muc_tieu', 'can_doi', 'ngan_sach_tp'], sc = ['#00346F', '#255DAD', '#4E5F7F'];
+      const W = 430, H = 195, pL = 38, pR = 14, pT = 18, pB = 34, pw = W - pL - pR, ph = H - pT - pB;
+      const yOf = v => pT + ph - (Math.min(100, Math.max(0, v)) / 100) * ph;
+      const totYr = sumPlanYr();
+
+      let grid = [0, 25, 50, 75, 100].map(v => `<line x1="${pL}" y1="${yOf(v)}" x2="${W - pR}" y2="${yOf(v)}" stroke="${v ? '#C2C6D3' : '#737783'}" stroke-dasharray="${v ? '3 3' : ''}"/><text x="${pL - 5}" y="${yOf(v) + 3.5}" text-anchor="end" font-size="10" fill="#424751" font-family="Roboto Mono">${v}%</text>`).join('');
+      let bars = '', tgts = '';
+      const gw = pw / 4, bw = 19, gap = 4;
+
+      qM.forEach((m, qi) => {
+        const cx = pL + gw * qi + gw / 2, x0 = cx - (bw * 3 + gap * 2) / 2, tp = CITY_TARGETS.quarters[qi], ty = yOf(tp);
+        sk.forEach((k, si) => {
+          const pYr = sumPlanYr(k), val = isAct ? sumActM(m, k) : sumPlanM(m, k), pct = pYr ? val / pYr * 100 : 0;
+          const by = yOf(pct), fill = (isAct && pct >= tp) ? '#0E7C47' : sc[si];
+          bars += `<rect x="${x0 + si * (bw + gap)}" y="${by}" width="${bw}" height="${Math.max(1.5, yOf(0) - by)}" rx="2.5" fill="${fill}"><title>${qL[qi]} • ${SOURCES[k].label}: ${fmtPct(pct)} (${fmtTr(val)}/${fmtTr(pYr)} tr)</title></rect>`;
+        });
+        tgts += `<line x1="${cx - gw * .36}" y1="${ty}" x2="${cx + gw * .36}" y2="${ty}" stroke="#E50914" stroke-width="2" stroke-dasharray="4 2"/><text x="${cx}" y="${ty - 4}" text-anchor="middle" font-size="9" font-weight="700" fill="#E50914" font-family="Roboto Mono">${tp}%</text>`;
+        const tPct = totYr ? (isAct ? sumActM(m) : sumPlanM(m)) / totYr * 100 : 0;
+        bars += `<text x="${cx}" y="${H - 17}" text-anchor="middle" font-size="11" font-weight="600" fill="#191C21">${qL[qi]}</text><text x="${cx}" y="${H - 5}" text-anchor="middle" font-size="9.5" fill="#424751" font-family="Roboto Mono">(${fmtPct(tPct)})</text>`;
+      });
+      $('quarter-chart-wrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Biểu đồ tiến độ lũy kế theo quý">${grid}${bars}${tgts}</svg>`;
+
+      const box = $('quarter-highlight');
+      if (!isAct) {
+        const qv = qM.map(m => totYr ? sumPlanM(m) / totYr * 100 : 0);
+        box.className = 'p-3 rounded-lg bg-status-success-container text-on-status-success-container flex items-start gap-2.5';
+        box.innerHTML = `<span class="material-symbols-outlined text-[19px] shrink-0 mt-0.5">check_circle</span><div class="text-[12px]"><p class="font-semibold">Kế hoạch vượt chỉ tiêu TP cả 3 quý đầu năm</p><p class="tabular-nums">Q1: ${fmtPct(qv[0])} (${qv[0]>=20?'+':''}${fmtPct(qv[0]-20)}) • Q2: ${fmtPct(qv[1])} (${qv[1]>=45?'+':''}${fmtPct(qv[1]-45)}) • Q3: ${fmtPct(qv[2])} (${qv[2]>=75?'+':''}${fmtPct(qv[2]-75)}) • Q4: ${fmtPct(qv[3])}.</p></div>`;
+      } else {
+        const qi = Math.floor((state.selectedMonth - 1) / 3), sv = totYr ? sumActM(state.selectedMonth) / totYr * 100 : 0, tp = CITY_TARGETS.quarters[qi], ok = sv >= tp;
+        box.className = `p-3 rounded-lg flex items-start gap-2.5 ${ok ? 'bg-status-success-container text-on-status-success-container' : 'bg-status-warning-container text-on-status-warning-container'}`;
+        box.innerHTML = `<span class="material-symbols-outlined text-[19px] shrink-0 mt-0.5">${ok ? 'check_circle' : 'schedule'}</span><div class="text-[12px]"><p class="font-semibold">${ok ? 'Đạt / Vượt' : 'Chưa đạt'} chỉ tiêu TP (Quý ${qi + 1})</p><p class="tabular-nums">Thực tế ${monthLabel(state.selectedMonth)}: <strong>${fmtPct(sv)}</strong> vs ${tp}% (${sv >= tp ? '+' : ''}${fmtPct(sv - tp)}).</p></div>`;
+      }
+    }
+
+    function computeSim() {
+      const bigPct = Number($('sim-big-pct').value), delay = Number($('sim-thcs-delay').value), reTy = Number($('sim-realloc').value);
+      $('sim-val-big').textContent = `${bigPct}%`;
+      $('sim-val-delay').textContent = `${delay} tháng`;
+      $('sim-val-realloc').textContent = `${reTy.toFixed(1).replace('.', ',')} tỷ`;
+      const totYr = sumPlanYr(), big = ['DA02', 'DA03', 'DA11'], arr = [];
+      for (let m = 1; m <= 12; m++) {
+        let s = 0;
+        BASE_PROJECTS.forEach(p => {
+          let v = (p.id === 'DA11' && delay > 0) ? (m - delay >= 1 ? getPlanM(p, m - delay) : 0) : getPlanM(p, m);
+          if (big.includes(p.id) && bigPct < 0) v *= (1 + bigPct / 100);
+          s += v;
+        });
+        if (reTy > 0 && m >= 6) s += reTy * 1000 * ((m - 5) / 7);
+        arr.push(Math.min(totYr, round2(s)));
+      }
+      const end = arr[11], pct = totYr ? end / totYr * 100 : 0;
+      const cls = pct >= 95 ? 'text-status-success' : (pct >= 85 ? 'text-status-warning' : 'text-light-error');
+      const bCls = pct >= 95 ? 'bg-status-success-container text-on-status-success-container' : (pct >= 85 ? 'bg-status-warning-container text-on-status-warning-container' : 'bg-light-error-container text-light-on-error-container');
+      const bTxt = pct >= 99.95 ? 'Đạt 100% kế hoạch' : (pct >= 95 ? 'Vượt mốc 95%' : (pct >= 85 ? 'Cảnh báo rủi ro' : 'Báo động thiếu hụt'));
+
+      $('sim-result-amt').textContent = `${fmtTy(end)} / ${fmtTy(totYr)} đồng`;
+      $('sim-result-gap').textContent = `Chênh lệch vs KH: ${end - totYr >= 0 ? '+' : ''}${fmtTr(end - totYr)} tr đ`;
+      $('sim-result-pct').textContent = fmtPct(pct);
+      $('sim-result-pct').className = `text-[32px] font-bold tabular-nums ${cls}`;
+      $('sim-badge').textContent = bTxt;
+      $('sim-badge').className = `text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${bCls}`;
+      $('kpi-forecast-pct').textContent = fmtPct(pct);
+      $('kpi-forecast-pct').className = `text-[32px] font-bold leading-tight tabular-nums ${cls}`;
+      $('kpi-forecast-icon').className = `material-symbols-outlined text-[20px] ${cls}`;
+      $('kpi-forecast-amt').textContent = `${fmtTy(end)} đ`;
+      $('kpi-forecast-note').textContent = `${bTxt} • Còn ${fmtTr(Math.max(0, totYr - end))} tr đ`;
+      return arr;
+    }
+
+    function renderSCurveAndSim() {
+      const sim = computeSim(), totYr = sumPlanYr(), any = hasActual(), lm = latestMonth(), isQ = state.curveMode === 'quarter';
+      const idx = isQ ? [2, 5, 8, 11] : [0,1,2,3,4,5,6,7,8,9,10,11];
+      const lbl = isQ ? ['Q1/2027', 'Q2/2027', 'Q3/2027', 'Q4/2027'] : idx.map(i => `T${i + 1}`);
+      const pTr = idx.map(i => sumPlanM(i + 1)), pPct = pTr.map(v => totYr ? v / totYr * 100 : 0);
+      const sTr = idx.map(i => sim[i]), sPct = sTr.map(v => totYr ? v / totYr * 100 : 0);
+      const tPct = idx.map(i => CITY_TARGETS.months[i]);
+      const aTr = idx.map(i => (!any || lm === null || i + 1 > lm) ? null : sumActM(i + 1));
+      const aPct = aTr.map(v => v === null ? null : (totYr ? v / totYr * 100 : 0));
+
+      const W = 640, H = 230, pL = 42, pR = 18, pT = 16, pB = 32, pw = W - pL - pR, ph = H - pT - pB;
+      const xOf = i => pL + (i / Math.max(1, idx.length - 1)) * pw;
+      const yOf = v => pT + ph - (Math.min(105, Math.max(0, v)) / 100) * ph;
+      const path = arr => { const pts = arr.map((v, i) => v === null ? null : `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).filter(Boolean); return pts.length ? 'M ' + pts.join(' L ') : ''; };
+
+      const grid = [0, 25, 50, 75, 100].map(v => `<line x1="${pL}" y1="${yOf(v)}" x2="${W - pR}" y2="${yOf(v)}" stroke="${v ? '#DFE2EF' : '#737783'}"/><text x="${pL - 6}" y="${yOf(v) + 3.5}" text-anchor="end" font-size="10" fill="#424751" font-family="Roboto Mono">${v}%</text>`).join('');
+      const sIdx = idx.indexOf(state.selectedMonth - 1);
+      const selLine = sIdx >= 0 ? `<line x1="${xOf(sIdx)}" y1="${pT}" x2="${xOf(sIdx)}" y2="${yOf(0)}" stroke="#004A99" stroke-dasharray="3 3" opacity="0.5"/>` : '';
+      const cw = pw / Math.max(1, idx.length - 1);
+      let dots = '', hits = '', xl = '';
+      idx.forEach((mi, i) => {
+        const x = xOf(i), isS = mi + 1 === state.selectedMonth;
+        xl += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="10.5" font-weight="${isS ? 700 : 400}" fill="${isS ? '#00346F' : '#424751'}">${lbl[i]}</text>`;
+        dots += `<circle cx="${x}" cy="${yOf(pPct[i])}" r="${isS ? 4.5 : 3}" fill="#00346F" stroke="#FFF" stroke-width="1.4"/>`;
+        if (Math.abs(sPct[i] - pPct[i]) > 0.2 || i === idx.length - 1) dots += `<circle cx="${x}" cy="${yOf(sPct[i])}" r="3" fill="#255DAD" stroke="#FFF" stroke-width="1.2"/>`;
+        if (aPct[i] !== null) dots += `<circle cx="${x}" cy="${yOf(aPct[i])}" r="${isS ? 5 : 3.5}" fill="#0E7C47" stroke="#FFF" stroke-width="1.4"/>`;
+        const hx = Math.max(pL - 8, x - cw / 2);
+        hits += `<rect class="sc-hit" data-i="${i}" x="${hx}" y="${pT}" width="${Math.max(12, Math.min(cw, W - pR + 8 - hx))}" height="${ph}" fill="transparent" style="cursor:crosshair"/>`;
+      });
+      const wrap = $('scurve-wrap');
+      wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Đường cong giải ngân 2027">${grid}${selLine}
+        <path d="${path(tPct)}" fill="none" stroke="#E50914" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <path d="${path(sPct)}" fill="none" stroke="#255DAD" stroke-width="2.2" stroke-dasharray="6 3"/>
+        <path d="${path(pPct)}" fill="none" stroke="#00346F" stroke-width="2.6" stroke-linecap="round"/>
+        ${aPct.some(v => v !== null) ? `<path d="${path(aPct)}" fill="none" stroke="#0E7C47" stroke-width="3" stroke-linecap="round"/>` : ''}
+        ${dots}${xl}${hits}</svg>`;
+
+      const tip = $('scurve-tooltip');
+      const pos = e => {
+        const r = wrap.parentElement.getBoundingClientRect();
+        let l = e.clientX - r.left + 12, t = e.clientY - r.top - 16;
+        if (l + 225 > r.width) l = Math.max(6, e.clientX - r.left - 225);
+        tip.style.left = `${l}px`; tip.style.top = `${Math.max(6, t)}px`;
+      };
+      wrap.querySelectorAll('.sc-hit').forEach(h => {
+        h.addEventListener('mouseenter', e => {
+          const i = +h.dataset.i;
+          tip.innerHTML = `<div class="text-[11px] font-semibold text-blue-200 mb-1">${isQ ? lbl[i] : 'Tháng ' + String(idx[i] + 1).padStart(2,'0') + '/2027'}</div>
+            <div class="flex justify-between gap-3"><span>KH CV 2448:</span><span class="font-mono">${fmtPct(pPct[i])} (${fmtTr(pTr[i])} tr)</span></div>
+            <div class="flex justify-between gap-3 text-green-300"><span>Thực tế:</span><span class="font-mono">${aPct[i] !== null ? `${fmtPct(aPct[i])} (${fmtTr(aTr[i])} tr)` : 'Chưa nhập'}</span></div>
+            <div class="flex justify-between gap-3 text-sky-300"><span>Mô phỏng:</span><span class="font-mono">${fmtPct(sPct[i])} (${fmtTr(sTr[i])} tr)</span></div>
+            <div class="flex justify-between gap-3 text-red-300"><span>Chỉ tiêu TP:</span><span class="font-mono">≥${fmtPct(tPct[i])}</span></div>`;
+          tip.classList.remove('hidden'); pos(e);
+        });
+        h.addEventListener('mousemove', pos);
+        h.addEventListener('mouseleave', () => tip.classList.add('hidden'));
+      });
+    }
+
+    function renderRoadmap() {
+      const qs = [
+        ['Q1','Quý I/2027','T1–T3','border-t-light-primary'],
+        ['Q2','Quý II/2027','T4–T6','border-t-brand-blue-mid'],
+        ['Q3','Quý III/2027','T7–T9','border-t-status-success'],
+        ['Q4','Quý IV/2027','T10–T12','border-t-status-warning'],
+      ];
+      $('roadmap-quarters').innerHTML = qs.map(([k, t, s, col]) => {
+        const items = BASE_PROJECTS.filter(p => p.finishQuarter === k);
+        return `<div class="rounded-lg border border-light-outline-variant border-t-4 ${col} bg-light-surface-container-low p-3 flex flex-col gap-2">
+          <div class="flex justify-between items-center"><div><h3 class="text-[13.5px] font-semibold">${t}</h3><p class="text-[11px] text-light-on-surface-variant">${s} • ${fmtTr(items.reduce((a,p)=>a+getPlanYr(p),0))} tr</p></div>
+          <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white border border-light-outline-variant text-light-primary">0${items.length} DA</span></div>
+          ${items.map(p => `<button type="button" data-open-drawer="${p.id}" class="text-left p-2 rounded bg-white border border-light-outline-variant hover:border-light-primary text-[12px] leading-snug"><div class="font-medium">${p.stt}. ${esc(p.shortName)}</div><div class="font-mono text-[10.5px] text-light-on-surface-variant flex justify-between mt-0.5"><span>T${p.finishMonth}/2027</span><span>${fmtTr(getPlanYr(p))} tr</span></div></button>`).join('')}
+        </div>`;
+      }).join('');
+      $('roadmap-quarters').querySelectorAll('[data-open-drawer]').forEach(el => el.addEventListener('click', () => openDrawer(el.dataset.openDrawer)));
+    }
+
+    function renderProjectTable() {
+      const m = state.selectedMonth, isAct = state.viewMode === 'actual' && hasActual(), q = normStr(state.tblSearch);
+      $('th-plan-period').textContent = `KH lũy kế T${m}`;
+      const list = BASE_PROJECTS.filter(p => {
+        if (state.tblFilterSrc !== 'all' && p.source !== state.tblFilterSrc) return false;
+        if (state.tblFilterCat !== 'all' && p.category !== state.tblFilterCat) return false;
+        if (state.tblFilterStatus !== 'all' && getStatus(p, m).key !== state.tblFilterStatus) return false;
+        if (q && !normStr(`${p.id} ${p.name} ${p.shortName} ${p.maSTC} ${p.linhVuc}`).includes(q)) return false;
+        return true;
+      });
+      $('table-subtitle').textContent = `Hiển thị ${list.length}/12 dự án tại ${monthLabel(m)} • Bấm vào dòng để xem Biểu 2 & Biểu II.3`;
+
+      if (!list.length) {
+        $('project-table-body').innerHTML = `<tr><td colspan="10" class="p-6 text-center text-light-on-surface-variant">Không có dự án khớp bộ lọc.</td></tr>`;
+        $('project-table-foot').innerHTML = '';
+        $('project-cards-mobile').innerHTML = `<div class="p-5 text-center text-[12.5px] text-light-on-surface-variant bg-light-surface-container-low rounded-lg">Không có dự án khớp bộ lọc.</div>`;
+        return;
+      }
+
+      let sYr = 0, sPM = 0, sAct = 0;
+      $('project-table-body').innerHTML = list.map(p => {
+        const py = getPlanYr(p), pm = getPlanM(p, m), ao = getActM(p.id, m), st = getStatus(p, m);
+        const pct = py ? ((isAct ? (ao.value ?? 0) : pm) / py * 100) : 0;
+        const pc = isAct ? ({ success:'text-status-success', warning:'text-status-warning', error:'text-light-error' }[st.key] || 'text-light-on-surface-variant') : 'text-light-primary';
+        sYr += py; sPM += pm; sAct += ao.value ?? 0;
+        return `<tr data-open-drawer="${p.id}" class="hover:bg-light-surface-container-low cursor-pointer">
+          <td class="px-3.5 py-3 font-mono text-light-on-surface-variant">${p.stt}</td>
+          <td class="px-3.5 py-3 max-w-[310px]"><p class="font-medium leading-snug">${esc(p.shortName)}</p><span class="font-mono text-[11px] text-light-on-surface-variant">STC: ${p.maSTC || 'Chưa cấp'}</span>${state.notes[p.id] ? ` <span class="text-[10.5px] text-status-warning font-semibold" title="${esc(state.notes[p.id])}">• Có ghi chú</span>` : ''}</td>
+          <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center gap-1 text-[12px]"><span class="w-2 h-2 rounded-full" style="background:${SOURCES[p.source].color}"></span>${esc(SOURCES[p.source].shortLabel)}</span><p class="text-[11px] text-light-on-surface-variant">${esc(p.category)}</p></td>
+          <td class="px-3 py-3 text-right font-mono tabular-nums">${fmtTr(py)}</td>
+          <td class="px-3 py-3 text-right font-mono tabular-nums text-light-on-surface-variant">${fmtTr(pm)}</td>
+          <td class="px-3 py-3 text-right font-mono tabular-nums">${ao.value === null ? '—' : fmtTr(ao.value)}${ao.isCarry ? `<span class="block text-[10px] font-sans text-light-on-surface-variant">(từ T${ao.sourceMonth})</span>` : ''}</td>
+          <td class="px-3 py-3 text-right font-mono tabular-nums font-semibold ${pc}">${fmtPct(pct)}</td>
+          <td class="px-3 py-3 text-center whitespace-nowrap"><span class="font-mono text-[11px] px-2 py-0.5 rounded bg-light-surface-container">T${p.finishMonth} (${p.finishQuarter})</span></td>
+          <td class="px-3 py-3 whitespace-nowrap"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${st.cls}"><span class="material-symbols-outlined text-[13px]">${st.icon}</span>${st.label}</span></td>
+          <td class="px-3.5 py-3 text-right"><button type="button" class="px-2.5 py-1 rounded border border-light-outline-variant bg-white text-light-primary text-[11px] font-semibold">Chi tiết</button></td>
+        </tr>`;
+      }).join('');
+
+      $('project-table-foot').innerHTML = `<tr>
+        <td colspan="3" class="px-3.5 py-3 font-sans">Tổng cộng (${list.length} dự án, nhiệm vụ)</td>
+        <td class="px-3 py-3 text-right tabular-nums text-light-primary">${fmtTr(sYr)}</td>
+        <td class="px-3 py-3 text-right tabular-nums">${fmtTr(sPM)}</td>
+        <td class="px-3 py-3 text-right tabular-nums">${hasActual() ? fmtTr(sAct) : '—'}</td>
+        <td class="px-3 py-3 text-right tabular-nums text-light-primary">${fmtPct(sYr ? (isAct ? sAct : sPM) / sYr * 100 : 0)}</td>
+        <td colspan="3" class="px-3.5 py-3 text-right font-sans text-[11px] font-normal text-light-on-surface-variant">Đơn vị: triệu đồng</td>
+      </tr>`;
+
+      $('project-cards-mobile').innerHTML = list.map(p => {
+        const py = getPlanYr(p), pm = getPlanM(p, m), ao = getActM(p.id, m), st = getStatus(p, m);
+        const v = isAct ? (ao.value ?? 0) : pm, pct = py ? v / py * 100 : 0;
+        return `<article data-open-drawer="${p.id}" class="border border-light-outline-variant rounded-lg p-3 bg-white flex flex-col gap-1.5 cursor-pointer">
+          <div class="flex justify-between items-start gap-2"><div><p class="font-medium text-[13px]">${p.stt}. ${esc(p.shortName)}</p><p class="font-mono text-[10.5px] text-light-on-surface-variant">${esc(SOURCES[p.source].shortLabel)} • ${p.maSTC || 'Chưa mã'} • Xong T${p.finishMonth}</p></div><span class="shrink-0 px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${st.cls}">${st.label}</span></div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full rounded-full" style="width:${Math.min(100, pct)}%;background:${SOURCES[p.source].color}"></div></div>
+          <div class="flex justify-between font-mono text-[11.5px] tabular-nums"><span class="text-light-on-surface-variant">${isAct ? 'TT: ' + (ao.value === null ? '—' : fmtTr(ao.value)) : 'KH T' + m + ': ' + fmtTr(pm)} / ${fmtTr(py)} tr</span><span class="font-semibold text-light-primary">${fmtPct(pct)}</span></div>
+        </article>`;
+      }).join('');
+
+      [$('project-table-body'), $('project-cards-mobile')].forEach(c => c.querySelectorAll('[data-open-drawer]').forEach(el => el.addEventListener('click', () => openDrawer(el.dataset.openDrawer))));
+    }
+
+    /* =================== 5. DRAWER CHI TIẾT =================== */
+    function openDrawer(pid) {
+      const p = BASE_PROJECTS.find(x => x.id === pid);
+      if (!p) return;
+      currentDrawerProjId = pid;
+      const m = state.selectedMonth, st = getStatus(p, m), py = getPlanYr(p);
+      $('drawer-code').textContent = p.maSTC ? `Mã STC: ${p.maSTC}` : 'Chưa cấp mã STC';
+      $('drawer-source-badge').textContent = SOURCES[p.source].label;
+      $('drawer-status-badge').className = `inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${st.cls}`;
+      $('drawer-status-badge').textContent = st.label;
+      $('drawer-title').textContent = `${p.stt}. ${p.name}`;
+      const rows12 = Array.from({ length: 12 }, (_, i) => {
+        const pm = getPlanM(p, i + 1), ao = getActM(p.id, i + 1);
+        return `<tr class="${i + 1 === m ? 'bg-light-secondary-container/30 font-semibold' : ''}">
+          <td class="px-2.5 py-1.5 font-mono text-[11.5px]">T${i + 1}${i + 1 === m ? ' ★' : ''}</td>
+          <td class="px-2.5 py-1.5 text-right font-mono text-[11.5px]">${fmtTr(pm)}</td>
+          <td class="px-2.5 py-1.5 text-right font-mono text-[11.5px]">${fmtPct(py ? pm / py * 100 : 0)}</td>
+          <td class="px-2.5 py-1.5 text-right font-mono text-[11.5px] ${ao.value !== null ? 'text-status-success' : 'text-light-outline'}">${ao.value !== null ? fmtTr(ao.value) + (ao.isCarry ? '*' : '') : '—'}</td>
+          <td class="px-2.5 py-1.5 text-right font-mono text-[11.5px]">${ao.value !== null && py ? fmtPct(ao.value / py * 100) : '—'}</td></tr>`;
+      }).join('');
+      $('drawer-content').innerHTML = `
+        ${state.notes[pid] ? `<div class="p-3 rounded-lg border border-status-warning/50 bg-status-warning-container/60 text-on-status-warning-container text-[12px]"><strong>Ghi chú / Nút thắt:</strong> ${esc(state.notes[pid])}</div>` : ''}
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[12px]">
+          <div class="p-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant"><span class="block text-[10.5px] text-light-on-surface-variant">KH vốn 2027</span><strong class="font-mono text-light-primary">${fmtTr(py)} tr</strong></div>
+          <div class="p-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant"><span class="block text-[10.5px] text-light-on-surface-variant">TMĐT (Biểu II.3)</span><strong class="font-mono">${p.tmdt !== null ? fmtTr(p.tmdt) + ' tr' : '—'}</strong></div>
+          <div class="p-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant"><span class="block text-[10.5px] text-light-on-surface-variant">KH trung hạn 26–30</span><strong class="font-mono">${fmtTr(p.khTrungHan)} tr</strong></div>
+          <div class="p-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant"><span class="block text-[10.5px] text-light-on-surface-variant">Đã GN 2026</span><strong class="font-mono">${fmtTr(p.gn2026)} tr</strong></div>
+          <div class="p-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant"><span class="block text-[10.5px] text-light-on-surface-variant">Loại / Nhóm</span><strong>${esc(p.category)} • Nhóm ${esc(p.nhom)}</strong></div>
+          <div class="p-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant"><span class="block text-[10.5px] text-light-on-surface-variant">KC – HT</span><strong class="font-mono">${esc(p.thoiGian)}</strong></div>
+        </div>
+        <div class="text-[12px] border border-light-outline-variant rounded-lg p-3 flex flex-col gap-1">
+          <p><span class="text-light-on-surface-variant">Lĩnh vực / Mã loại–khoản:</span> <strong>${esc(p.linhVuc)}</strong> (${esc(p.loaiKhoan)})</p>
+          <p><span class="text-light-on-surface-variant">QĐ đầu tư:</span> <strong>${esc(p.qdDauTu)}</strong></p>
+          <p><span class="text-light-on-surface-variant">Quy mô:</span> ${esc(p.quyMo)}</p>
+          <p><span class="text-light-on-surface-variant">Đánh giá CV 2448:</span> ${esc(p.assessment)}</p>
+          <p class="text-[11px] text-light-on-surface-variant">CĐT: Ban QLDA ĐTXD P. Bình Quới • KBNN KV II – Phòng GD số 6 (Mã nguồn 43, Chương 829)</p>
+        </div>
+        <div><h4 class="text-[13px] font-semibold mb-1.5">Lũy kế Kế hoạch &amp; Thực tế 12 tháng (tr đ)</h4>
+          <div class="border border-light-outline-variant rounded-lg overflow-hidden"><table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b text-[10.5px] uppercase text-light-on-surface-variant"><tr><th class="px-2.5 py-1.5">Tháng</th><th class="px-2.5 py-1.5 text-right">KH CV2448</th><th class="px-2.5 py-1.5 text-right">% KH</th><th class="px-2.5 py-1.5 text-right">Thực tế</th><th class="px-2.5 py-1.5 text-right">% TT</th></tr></thead>
+            <tbody class="divide-y divide-light-outline-variant">${rows12}</tbody></table></div>
+          <p class="text-[10.5px] text-light-on-surface-variant mt-1">* Số liệu kế thừa lũy kế từ tháng đã nhập gần nhất.</p></div>
+        <div><h4 class="text-[13px] font-semibold mb-2">Mốc nhiệm vụ (Biểu số 2)</h4>
+          <ol class="border-l-2 border-light-primary/30 pl-4 flex flex-col gap-2">${p.milestones.map(([t, d]) => `<li class="relative text-[12px]"><span class="w-2 h-2 rounded-full bg-light-primary absolute -left-[21px] top-1.5"></span><strong class="font-mono text-light-primary">${esc(t)}:</strong> ${esc(d)}</li>`).join('')}</ol></div>`;
+      $('detail-drawer').classList.remove('hidden');
+      requestAnimationFrame(() => { $('drawer-backdrop').classList.remove('opacity-0'); $('drawer-panel').classList.remove('translate-x-full'); });
+    }
+    function closeDrawer() {
+      $('drawer-backdrop').classList.add('opacity-0'); $('drawer-panel').classList.add('translate-x-full');
+      setTimeout(() => $('detail-drawer').classList.add('hidden'), 220);
+    }
+
+    /* =================== 6. IMPORT / MANUAL / SHEETS =================== */
+    function renderImportPage() {
+      const any = hasActual(), lm = latestMonth(), totYr = sumPlanYr();
+      $('import-storage-badge').className = any
+        ? 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-status-success-container text-on-status-success-container'
+        : 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant';
+      $('import-storage-badge').textContent = any ? `Đã lưu • Mới nhất T${String(lm).padStart(2,'0')}/2027` : 'Chưa có số liệu thực tế';
+      $('import-status-summary').innerHTML = any
+        ? `Lũy kế thực tế T${lm}/2027: <strong>${fmtTr(sumActM(lm))} / ${fmtTr(totYr)} tr đ (${fmtPct(totYr ? sumActM(lm) / totYr * 100 : 0)})</strong>.`
+        : 'Tải file mẫu Excel/CSV, dán từ bảng tính, kéo từ Google Sheets hoặc nhập tay bên dưới.';
+      $('imp-target-month').value = String(state.selectedMonth);
+      $('manual-month').value = String(state.selectedMonth);
+      renderManualTable();
+      renderGsheetPanel();
+      renderPlanAdjust();
+      renderHistory();
+      updateGsPill();
+    }
+
+    function parseDelimitedText(text) {
+      const clean = String(text ?? '').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+      if (!clean) return [];
+      const fl = clean.split('\n')[0];
+      const d = fl.includes('\t') ? '\t' : (((fl.match(/;/g) || []).length > (fl.match(/,/g) || []).length) ? ';' : ',');
+      const rows = []; let row = [], cell = '', q = false;
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i], nx = clean[i + 1];
+        if (q) { if (ch === '"' && nx === '"') { cell += '"'; i++; } else if (ch === '"') q = false; else cell += ch; }
+        else { if (ch === '"') q = true; else if (ch === d) { row.push(cell.trim()); cell = ''; } else if (ch === '\n') { row.push(cell.trim()); rows.push(row); row = []; cell = ''; } else cell += ch; }
+      }
+      row.push(cell.trim()); rows.push(row);
+      return rows.filter(r => r.some(c => String(c ?? '').trim() !== ''));
+    }
+
+    function matchProject(code, stt, name) {
+      const cs = String(code ?? '').replace(/\.0+$/, '').trim();
+      if (cs) {
+        const upper = cs.toUpperCase();
+        const byId = BASE_PROJECTS.find(p => p.id === upper);
+        if (byId) return byId;
+        const byStc = BASE_PROJECTS.find(p => p.maSTC && p.maSTC === cs);
+        if (byStc) return byStc;
+      }
+      const sn = Number(String(stt ?? '').trim());
+      if (Number.isInteger(sn) && sn >= 1 && sn <= BASE_PROJECTS.length) return BASE_PROJECTS.find(p => p.stt === sn);
+      if (name) {
+        const nq = normStr(name);
+        if (nq.length >= 4) {
+          let f = BASE_PROJECTS.find(p => normStr(p.name) === nq || normStr(p.shortName) === nq)
+               || BASE_PROJECTS.find(p => normStr(p.name).includes(nq) || (normStr(p.shortName).length >= 6 && nq.includes(normStr(p.shortName))));
+          if (f) return f;
+          const tk = nq.split(' ').filter(t => t.length > 1);
+          let best = 0, bp = null;
+          BASE_PROJECTS.forEach(p => { const ps = new Set(normStr(p.name).split(' ')); const s = tk.filter(t => ps.has(t)).length / Math.max(1, tk.length); if (s > best) { best = s; bp = p; } });
+          if (best >= 0.6) return bp;
+        }
+      }
+      return null;
+    }
+
+    function parseRowsToPreview(rows, label) {
+      if (!rows || !rows.length) return showToast('Không có dữ liệu hợp lệ.', 'warning');
+      const targetM = Number($('imp-target-month').value);
+      let hi = -1, hn = [];
+      for (let i = 0; i < Math.min(8, rows.length); i++) {
+        const nr = rows[i].map(normStr);
+        if (nr.some(c => c === 'stt' || c.includes('ma stc') || c.includes('ten du an') || c.includes('thuc te') || c.includes('da giai ngan') || c === 't1' || /^thang\s*0?1\b/.test(c))) {
+          hi = i; hn = nr; break;
+        }
+      }
+      let mode = 'single', cStt = -1, cCode = -1, cName = -1, cNote = -1, cVal = -1, mCols = {}, dataRows = rows;
+      if (hi !== -1) {
+        hn.forEach((h, i) => {
+          if (cStt < 0 && (h === 'stt' || h === 'tt')) cStt = i;
+          if (cCode < 0 && (h.includes('ma stc') || h.includes('ma du an') || h === 'ma')) cCode = i;
+          if (cName < 0 && (h.includes('ten du an') || h.includes('ten cong trinh') || h === 'ten')) cName = i;
+          if (cNote < 0 && (h.includes('ghi chu') || h.includes('vuong mac') || h.includes('nut that'))) cNote = i;
+          if (cVal < 0 && (h.includes('thuc te') || h.includes('da giai ngan') || h === 'giai ngan' || h.includes('luy ke') || h.includes('so tien'))) cVal = i;
+          const mm = h.match(/^(?:t|thang|th)\s*0?(1[0-2]|[1-9])(?:\s*(?:2027|tr|trieu|trieu dong|dong|vnd|luy ke))*\s*$/);
+          if (mm && mCols[+mm[1]] === undefined) mCols[+mm[1]] = i;
+        });
+        if (Object.keys(mCols).length >= 2) mode = 'matrix';
+        dataRows = rows.slice(hi + 1);
+      } else {
+        const n = rows[0].length;
+        if (n === 2 || n === 3) { cCode = cStt = cName = 0; cVal = 1; cNote = n === 3 ? 2 : -1; }
+        else if (n >= 4) { cStt = 0; cCode = 1; cName = 2; cVal = 3; cNote = n >= 5 ? 4 : -1; }
+      }
+      const items = [], seen = new Set(); let ok = 0, warn = 0, err = 0;
+      dataRows.forEach(r => {
+        const sv = cStt >= 0 ? r[cStt] : '', cv = cCode >= 0 ? r[cCode] : '', nv = cName >= 0 ? r[cName] : '';
+        if (normStr(nv).startsWith('tong') || normStr(sv).startsWith('tong') || normStr(cv).startsWith('tong') || normStr(nv).startsWith('nguon von')) return;
+        if (!String(sv ?? '').trim() && !String(cv ?? '').trim() && !String(nv ?? '').trim()) return;
+        const proj = matchProject(cv, sv, nv);
+        if (!proj) { err++; items.push({ status:'error', reason:'Không khớp dự án', raw:String(cv || nv || sv), proj:null, values:{}, note:'' }); return; }
+        const note = cNote >= 0 ? String(r[cNote] ?? '').trim() : '', values = {}, ws = []; let re = null;
+        if (seen.has(proj.id)) ws.push('Trùng lặp dự án (sẽ ghi đè dòng trước)');
+        seen.add(proj.id);
+
+        if (mode === 'matrix') {
+          let prev = null;
+          for (let m = 1; m <= 12; m++) {
+            if (mCols[m] === undefined) continue;
+            const raw = r[mCols[m]];
+            if (raw === undefined || String(raw).trim() === '') continue;
+            const num = parseVnNumber(raw);
+            if (num === null) continue;
+            if (isNaN(num) || num < 0) { re = `Sai số ở T${m}`; break; }
+            values[m] = round2(num);
+            if (num > getPlanYr(proj) * 1.001) ws.push(`T${m} > KH năm`);
+            if (prev !== null && num < prev) ws.push(`T${m} giảm so với tháng trước`);
+            prev = num;
+          }
+        } else {
+          const num = parseVnNumber(cVal >= 0 ? r[cVal] : null);
+          if (isNaN(num) || (num !== null && num < 0)) re = 'Giá trị sai hoặc âm';
+          else if (num !== null) {
+            values[targetM] = round2(num);
+            if (num > getPlanYr(proj) * 1.001) ws.push('Vượt KH năm');
+          }
+        }
+        if (re) { err++; items.push({ status:'error', reason:re, raw:proj.shortName, proj, values:{}, note }); }
+        else if (!Object.keys(values).length && !note) return;
+        else if (ws.length) { warn++; items.push({ status:'warning', reason:ws.join('; '), raw:proj.shortName, proj, values, note }); }
+        else { ok++; items.push({ status:'ok', reason:'Hợp lệ', raw:proj.shortName, proj, values, note }); }
+      });
+
+      if (!items.length) return showToast('Không tìm thấy dòng số liệu dự án nào để xem trước.', 'warning');
+
+      pendingImportPayload = { label, mode, targetM, mCols, items, ok, warn, err };
+      switchImpTab('file');
+      const card = $('import-preview-card');
+      card.classList.remove('hidden');
+      $('preview-meta').textContent = `Nguồn: ${label} • ${mode === 'matrix' ? 'Ma trận nhiều tháng' : 'Kỳ ' + monthLabel(targetM)}`;
+      $('prev-cnt-ok').textContent = `${ok} hợp lệ`;
+      $('prev-cnt-warn').textContent = `${warn} cảnh báo`;
+      $('prev-cnt-err').textContent = `${err} lỗi`;
+      $('btn-confirm-import').disabled = (ok + warn) === 0;
+      const ms = mode === 'matrix' ? Object.keys(mCols).map(Number).sort((a,b)=>a-b) : [targetM];
+      $('preview-thead-row').innerHTML = `<th class="px-3 py-2">Trạng thái</th><th class="px-3 py-2">Dự án</th>${ms.map(m => `<th class="px-2 py-2 text-right">T${m}</th>`).join('')}<th class="px-3 py-2">Kiểm tra / Ghi chú</th>`;
+      $('preview-tbody').innerHTML = items.map(it => {
+        const b = it.status === 'ok' ? `<span class="px-2 py-0.5 rounded-full bg-status-success-container text-on-status-success-container text-[11px] font-semibold">Hợp lệ</span>`
+          : (it.status === 'warning' ? `<span class="px-2 py-0.5 rounded-full bg-status-warning-container text-on-status-warning-container text-[11px] font-semibold">Cảnh báo</span>`
+          : `<span class="px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container text-[11px] font-semibold">Lỗi</span>`);
+        const detail = [it.status !== 'ok' ? it.reason : '', it.note].filter(Boolean).join(' • ') || 'Hợp lệ';
+        return `<tr><td class="px-3 py-2 whitespace-nowrap">${b}</td><td class="px-3 py-2 font-medium">${it.proj ? `${it.proj.stt}. ${esc(it.proj.shortName)}` : `<span class="text-light-error">${esc(it.raw)}</span>`}</td>${ms.map(m => `<td class="px-2 py-2 text-right font-mono">${it.values[m] !== undefined ? fmtTr(it.values[m]) : '—'}</td>`).join('')}<td class="px-3 py-2 text-[11.5px] ${it.status === 'warning' ? 'text-status-warning' : (it.status === 'error' ? 'text-light-error' : 'text-light-on-surface-variant')}">${esc(detail)}</td></tr>`;
+      }).join('');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    async function applyPendingImport() {
+      if (!pendingImportPayload) return;
+      if ((document.querySelector('input[name="imp-merge-mode"]:checked')?.value || 'merge') === 'replace')
+        BASE_PROJECTS.forEach(p => { state.actuals[p.id] = Array(12).fill(null); });
+      let cnt = 0;
+      pendingImportPayload.items.forEach(it => {
+        if (it.status === 'error' || !it.proj) return;
+        Object.entries(it.values).forEach(([ms, v]) => { state.actuals[it.proj.id][+ms - 1] = v; });
+        if (it.note) state.notes[it.proj.id] = it.note;
+        cnt++;
+      });
+      if (hasActual()) {
+        state.viewMode = 'actual';
+        state.selectedMonth = latestMonth() || state.selectedMonth;
+      } else {
+        state.viewMode = 'plan';
+      }
+      addHistory(pendingImportPayload.label, monthLabel(state.selectedMonth), `Áp dụng ${cnt} dòng dự án • LK ${fmtTr(sumActM(state.selectedMonth))} tr`);
+      saveState(); pendingImportPayload = null;
+      $('import-preview-card').classList.add('hidden');
+      $('paste-textarea').value = '';
+      renderImportPage();
+      showToast(`Đã áp dụng ${cnt} dòng dự án vào Dashboard!`, 'success');
+      if (state.gsheet.autoPush && state.gsheet.webAppUrl) await pushToGoogleSheets();
+    }
+
+    function handleFileUpload(file) {
+      if (!file) return;
+      const ext = file.name.split('.').pop().toLowerCase();
+      const rd = new FileReader();
+      if (ext === 'csv' || ext === 'txt') {
+        rd.onload = () => parseRowsToPreview(parseDelimitedText(String(rd.result || '')), `CSV: ${file.name}`);
+        rd.readAsText(file, 'utf-8');
+      } else if (ext === 'xlsx' || ext === 'xls') {
+        if (typeof XLSX === 'undefined') return showToast('Không tải được SheetJS; hãy dùng file CSV.', 'error');
+        rd.onload = () => {
+          try {
+            const wb = XLSX.read(new Uint8Array(rd.result), { type: 'array' });
+            parseRowsToPreview(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: '' }), `Excel: ${file.name}`);
+          } catch (e) { showToast('Lỗi đọc Excel: ' + e.message, 'error'); }
+        };
+        rd.readAsArrayBuffer(file);
+      } else showToast('Chỉ hỗ trợ .xlsx, .xls, .csv.', 'warning');
+    }
+
+    /* ---------- NHẬP THỦ CÔNG ---------- */
+    function renderManualTable() {
+      const m = Number($('manual-month').value), isM = state.manualEntryType === 'monthly', src = $('manual-filter-src').value;
+      $('manual-th-plan').textContent = isM ? `KH phát sinh T${m}` : `KH lũy kế T${m}`;
+      $('manual-th-prev').classList.toggle('hidden', !isM);
+      $('manual-th-input').textContent = isM ? `Phát sinh T${m} (tr)` : `Lũy kế T${m} (tr)`;
+      document.querySelectorAll('.entry-type-btn').forEach(b => b.className = `entry-type-btn px-2.5 py-1 rounded text-[11px] font-semibold ${b.dataset.entryType === state.manualEntryType ? 'bg-light-primary text-white' : 'text-light-on-surface-variant'}`);
+      const list = BASE_PROJECTS.filter(p => src === 'all' || p.source === src);
+      $('manual-tbody').innerHTML = list.map(p => {
+        const py = getPlanYr(p), pc = getPlanM(p, m), pp = m > 1 ? getPlanM(p, m - 1) : 0, ps = isM ? round2(Math.max(0, pc - pp)) : pc;
+        const cv = state.actuals[p.id][m - 1], pa = m > 1 ? (getActM(p.id, m - 1).value ?? 0) : 0;
+        const iv = cv !== null ? String(isM ? round2(cv - pa) : cv) : '';
+        return `<tr><td class="px-3 py-2 sticky-col bg-white max-w-[250px]"><p class="text-[12.5px] font-medium leading-snug">${p.stt}. ${esc(p.shortName)}</p><span class="font-mono text-[10.5px] text-light-on-surface-variant">${p.maSTC || 'Chưa mã'} • ${esc(SOURCES[p.source].shortLabel)}</span></td>
+          <td class="px-3 py-2 text-right font-mono text-[12px] text-light-on-surface-variant">${fmtTr(py)}</td>
+          <td class="px-3 py-2 text-right font-mono text-[12px] text-light-primary">${fmtTr(ps)}</td>
+          <td class="px-3 py-2 text-right font-mono text-[12px] text-light-on-surface-variant ${isM ? '' : 'hidden'}">${fmtTr(pa)}</td>
+          <td class="px-3 py-2 text-right"><input type="number" step="0.01" min="0" data-mv="${p.id}" data-prev="${pa}" data-pc="${pc}" data-ps="${ps}" value="${esc(iv)}" placeholder="Chưa nhập" class="w-32 text-right font-mono text-[12.5px] px-2 py-1 rounded border border-light-outline-variant bg-light-surface-container-low focus:bg-white focus:border-light-primary focus:ring-0"></td>
+          <td class="px-3 py-2 text-center whitespace-nowrap" data-mb="${p.id}"></td>
+          <td class="px-3 py-2"><input type="text" data-mn="${p.id}" value="${esc(state.notes[p.id] || '')}" placeholder="Ghi chú / vướng mắc..." class="w-full text-[12px] px-2 py-1 rounded border border-light-outline-variant bg-light-surface-container-low focus:bg-white focus:border-light-primary focus:ring-0"></td></tr>`;
+      }).join('');
+      $('manual-tbody').querySelectorAll('[data-mv]').forEach(i => i.addEventListener('input', updateManualTotals));
+      updateManualTotals();
+    }
+
+    function updateManualTotals() {
+      const m = Number($('manual-month').value), isM = state.manualEntryType === 'monthly', src = $('manual-filter-src').value;
+      let si = 0, sp = 0, f = 0;
+      document.querySelectorAll('[data-mv]').forEach(inp => {
+        const pid = inp.dataset.mv, prev = +inp.dataset.prev, pc = +inp.dataset.pc, b = document.querySelector(`[data-mb="${pid}"]`);
+        sp += pc;
+        if (inp.value.trim() === '') { b.innerHTML = '<span class="text-[11px] text-light-outline">—</span>'; return; }
+        const n = +inp.value; if (!isFinite(n) || n < 0) { b.innerHTML = '<span class="text-[11px] text-light-error">Sai số</span>'; return; }
+        f++; const cum = isM ? prev + n : n; si += cum;
+        if (pc <= 0) b.innerHTML = `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-semibold ${cum > 0 ? 'bg-status-success-container text-on-status-success-container' : 'bg-light-surface-container text-light-on-surface-variant'}">${cum > 0 ? 'Vượt KH' : 'Chưa kỳ'}</span>`;
+        else { const r = cum / pc * 100; const c = r >= 99.9 ? 'bg-status-success-container text-on-status-success-container' : (r >= 80 ? 'bg-status-warning-container text-on-status-warning-container' : 'bg-light-error-container text-light-on-error-container'); b.innerHTML = `<span class="px-2 py-0.5 rounded-full font-mono text-[11px] font-semibold ${c}">${fmtPct(r)}</span>`; }
+      });
+      $('manual-live-totals').innerHTML = `Đã nhập <strong>${f}</strong> dòng${src !== 'all' ? ' (đang lọc)' : ''} • Lũy kế T${m}: <strong class="text-light-primary">${fmtTr(si)} tr</strong> / KH <strong>${fmtTr(sp)} tr</strong> (${fmtPct(sp ? si / sp * 100 : 0)})`;
+    }
+
+    async function saveManualTable() {
+      const m = Number($('manual-month').value), isM = state.manualEntryType === 'monthly'; let cnt = 0, skipped = 0;
+      document.querySelectorAll('[data-mv]').forEach(inp => {
+        const pid = inp.dataset.mv, prev = +inp.dataset.prev, raw = inp.value.trim();
+        if (!raw) state.actuals[pid][m - 1] = null;
+        else {
+          const n = +raw;
+          if (isFinite(n) && n >= 0) { state.actuals[pid][m - 1] = round2(isM ? prev + n : n); cnt++; }
+          else skipped++;
+        }
+      });
+      document.querySelectorAll('[data-mn]').forEach(inp => { state.notes[inp.dataset.mn] = inp.value.trim(); });
+      state.selectedMonth = m;
+      state.viewMode = hasActual() ? 'actual' : 'plan';
+      addHistory('Nhập thủ công', monthLabel(m), `Lưu ${cnt} dự án • LK ${fmtTr(sumActM(m))} tr`);
+      saveState(); renderImportPage();
+      if (skipped > 0) showToast(`Đã lưu ${monthLabel(m)} (bỏ qua ${skipped} ô nhập âm/không hợp lệ).`, 'warning');
+      else showToast(`Đã lưu số liệu ${monthLabel(m)}!`, 'success');
+      if (state.gsheet.autoPush && state.gsheet.webAppUrl) await pushToGoogleSheets();
+    }
+
+    /* ---------- GOOGLE SHEETS SYNC ---------- */
+    function renderGsheetPanel() {
+      $('gs-sheet-url').value = state.gsheet.sheetUrl || '';
+      $('gs-webapp-url').value = state.gsheet.webAppUrl || '';
+      $('gs-auto-push').checked = Boolean(state.gsheet.autoPush);
+      if (state.gsheet.lastSync) $('gs-last-log').textContent = state.gsheet.lastSync;
+    }
+
+    function saveGsheetCfg() {
+      state.gsheet.sheetUrl = $('gs-sheet-url').value.trim();
+      state.gsheet.webAppUrl = $('gs-webapp-url').value.trim();
+      state.gsheet.autoPush = $('gs-auto-push').checked;
+      saveState(); updateGsPill();
+    }
+
+    function extractSheetInfo(input) {
+      const s = String(input || '').trim();
+      if (!s) return null;
+      if (/\/spreadsheets\/d\/e\//.test(s)) return { published: true };
+      const mId = s.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+      const id = mId ? mId[1] : (/^[a-zA-Z0-9-_]{20,}$/.test(s) ? s : null);
+      if (!id) return null;
+      const mGid = s.match(/[#&?]gid=(\d+)/);
+      return { id, gid: mGid ? mGid[1] : '0' };
+    }
+
+    async function pullGoogleSheetCsv() {
+      saveGsheetCfg();
+      const info = extractSheetInfo(state.gsheet.sheetUrl);
+      if (!info) return showToast('Link hoặc Sheet ID không hợp lệ.', 'warning');
+      if (info.published) return showToast('Hãy dán link chỉnh sửa/chia sẻ thông thường (/spreadsheets/d/.../edit), không phải link /d/e/.', 'warning');
+      const url = `https://docs.google.com/spreadsheets/d/${info.id}/export?format=csv&gid=${info.gid}`;
+      $('gs-last-log').textContent = `Đang tải CSV từ Sheet ID ${info.id}...`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status} — Kiểm tra quyền chia sẻ công khai của Sheet.`);
+        const txt = await res.text();
+        if (/<!DOCTYPE html/i.test(txt)) throw new Error('Sheet chưa bật chia sẻ công khai ("Bất kỳ ai có liên kết đều xem được").');
+        state.gsheet.lastSync = `Kéo CSV thành công lúc ${new Date().toLocaleString('vi-VN')} (Sheet ${info.id.slice(0,8)}...)`;
+        saveState(); $('gs-last-log').textContent = state.gsheet.lastSync;
+        parseRowsToPreview(parseDelimitedText(txt), 'Google Sheets (CSV)');
+      } catch (e) {
+        $('gs-last-log').textContent = `Lỗi: ${e.message}`;
+        showToast('Không kéo được Google Sheets: ' + e.message, 'error');
+      }
+    }
+
+    async function pushToGoogleSheets() {
+      saveGsheetCfg();
+      const url = state.gsheet.webAppUrl;
+      if (!url) return showToast('Vui lòng nhập URL Web App Apps Script (.../exec).', 'warning');
+      $('gs-last-log').textContent = 'Đang đẩy dữ liệu lên Google Sheets...';
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // tránh CORS preflight
+          body: JSON.stringify({ actualRows: buildMatrixRows(true), planRows: buildPlanRows(), updatedAt: new Date().toISOString() }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status} — Kiểm tra lại URL Web App.`);
+        const txt = await res.text();
+        let data;
+        try { data = JSON.parse(txt); } catch { throw new Error('Web App trả về HTML thay vì JSON — kiểm tra mục "Ai có quyền truy cập: Bất kỳ ai".'); }
+        if (!data.ok) throw new Error(data.error || 'Apps Script báo lỗi');
+        state.gsheet.lastSync = `Đã đẩy lên Sheets lúc ${new Date().toLocaleString('vi-VN')} (${data.message || 'OK'})`;
+        addHistory('Đẩy Google Sheets', monthLabel(state.selectedMonth), data.message || 'Đồng bộ thành công');
+        saveState(); $('gs-last-log').textContent = state.gsheet.lastSync;
+        showToast('Đã đồng bộ số liệu lên Google Sheets!', 'success');
+      } catch (e) {
+        $('gs-last-log').textContent = `Lỗi Push: ${e.message}`;
+        showToast('Lỗi đẩy lên Google Sheets: ' + e.message, 'error');
+      }
+    }
+
+    async function pullFromGoogleApi(testOnly = false) {
+      saveGsheetCfg();
+      const url = state.gsheet.webAppUrl;
+      if (!url) return showToast('Vui lòng nhập URL Web App Apps Script (.../exec).', 'warning');
+      $('gs-last-log').textContent = testOnly ? 'Đang kiểm tra kết nối...' : 'Đang kéo dữ liệu từ Apps Script...';
+      try {
+        const res = await fetch(url + (url.includes('?') ? '&' : '?') + 'action=get');
+        if (!res.ok) throw new Error(`HTTP ${res.status} — Kiểm tra lại URL Web App.`);
+        const txt = await res.text();
+        let data;
+        try { data = JSON.parse(txt); } catch { throw new Error('Web App trả về HTML thay vì JSON — kiểm tra mục "Ai có quyền truy cập: Bất kỳ ai".'); }
+        if (!data.ok) throw new Error(data.error || 'Phản hồi không hợp lệ');
+        const msg = `Kết nối OK lúc ${new Date().toLocaleString('vi-VN')} (${Math.max(0, (data.rows?.length || 1) - 1)} dòng)`;
+        state.gsheet.lastSync = msg; saveState(); $('gs-last-log').textContent = msg;
+        if (testOnly) showToast('Kết nối Google Apps Script thành công!', 'success');
+        else parseRowsToPreview(data.rows || [], 'Google Sheets (Apps Script)');
+      } catch (e) {
+        $('gs-last-log').textContent = `Lỗi Pull: ${e.message}`;
+        showToast('Lỗi kết nối Apps Script: ' + e.message, 'error');
+      }
+    }
+
+    /* ---------- ĐIỀU CHỈNH KH & LỊCH SỬ ---------- */
+    function updatePlanAdjustTotals() {
+      const orig = BASE_PROJECTS.reduce((s, p) => s + p.plan2027, 0);
+      let adj = 0;
+      document.querySelectorAll('[data-pa]').forEach(i => {
+        const v = Number(i.value);
+        adj += (i.value.trim() !== '' && isFinite(v) && v >= 0) ? v : (state.planOverrides[i.dataset.pa] ?? 0);
+      });
+      $('plan-adjust-tfoot').innerHTML = `<tr><td class="px-3 py-2.5 font-sans">Tổng cộng (12 dự án)</td><td class="px-3 py-2.5 text-right text-light-on-surface-variant">${fmtTr(orig)}</td><td class="px-3 py-2.5 text-right text-light-primary">${fmtTr(adj)}</td></tr>`;
+    }
+
+    function renderPlanAdjust() {
+      $('plan-adjust-tbody').innerHTML = BASE_PROJECTS.map(p => `<tr>
+        <td class="px-3 py-2"><span class="font-medium">${p.stt}. ${esc(p.shortName)}</span><span class="block text-[11px] text-light-on-surface-variant">${esc(SOURCES[p.source].shortLabel)}</span></td>
+        <td class="px-3 py-2 text-right font-mono text-light-on-surface-variant">${fmtTr(p.plan2027)}</td>
+        <td class="px-3 py-2 text-right"><input type="number" min="0" step="1" data-pa="${p.id}" value="${getPlanYr(p)}" class="w-32 text-right font-mono text-[12px] px-2 py-1 rounded border border-light-outline-variant bg-light-surface-container-low focus:bg-white focus:border-light-primary focus:ring-0"></td></tr>`).join('');
+      $('plan-adjust-tbody').querySelectorAll('[data-pa]').forEach(i => i.addEventListener('input', updatePlanAdjustTotals));
+      updatePlanAdjustTotals();
+    }
+
+    function renderHistory() {
+      $('import-history-list').innerHTML = state.history.length
+        ? state.history.map(h => `<div class="p-2.5 rounded-lg border border-light-outline-variant bg-light-surface-container-low text-[12px]"><div class="flex justify-between gap-2"><span class="font-semibold text-light-primary">${esc(h.method)}</span><span class="font-mono text-[10.5px] text-light-on-surface-variant">${esc(h.ts)}</span></div><p class="mt-0.5">${esc(h.period)} — ${esc(h.summary)}</p></div>`).join('')
+        : '<p class="text-[12px] text-light-on-surface-variant text-center py-6">Chưa có lịch sử cập nhật.</p>';
+    }
+
+    /* =================== 7. IN BÁO CÁO CHUẨN A4 (NGHỊ ĐỊNH 30/2020/NĐ-CP) =================== */
+    function renderReport() {
+      const m = state.selectedMonth, isAct = hasActual(), lm = latestMonth();
+      const isCarryPeriod = isAct && lm !== null && m > lm;
+      const so = $('rpt-so').value || '     /BC-UBND';
+      const dRaw = $('rpt-date').value;
+      const dStr = /^\d{4}-\d{2}-\d{2}$/.test(dRaw) ? dRaw : '2026-12-24';
+      const [yy, mm, dd] = dStr.split('-');
+      const kinhGui = $('rpt-to').value.trim() || 'Sở Tài chính Thành phố Hồ Chí Minh';
+      const trichYeu = $('rpt-subject').value.trim() || 'Về tình hình thực hiện và giải ngân vốn đầu tư công năm 2027';
+      const sTitleLines = $('rpt-signer-title').value.split('\n').map(l => esc(l)).join('<br>');
+      const sName = $('rpt-signer-name').value.trim() || 'Đặng Minh Nguyên';
+      const recips = $('rpt-recipients').value.split('\n').map(l => l.trim()).filter(Boolean);
+      const incApp = $('rpt-inc-appendix').checked;
+      const incNotes = $('rpt-inc-milestones').checked;
+
+      const totYr = sumPlanYr(), totPlanM = sumPlanM(m), totActM = sumActM(m);
+      const qTarget = CITY_TARGETS.quarters[Math.floor((m - 1) / 3)];
+      const curPct = totYr ? (isAct ? totActM : totPlanM) / totYr * 100 : 0;
+      const pctOf = (num, den) => den ? num / den * 100 : 0;
+
+      const srcRowsHtml = Object.values(SOURCES).map((src, i) => {
+        const py = sumPlanYr(src.key), p1 = sumPlanM(3, src.key), p2 = sumPlanM(6, src.key), p3 = sumPlanM(9, src.key), p4 = sumPlanM(12, src.key);
+        const cnt = BASE_PROJECTS.filter(p => p.source === src.key).length;
+        const valM = sumActM(m, src.key);
+        return `<tr>
+          <td style="text-align:center">${i + 1}</td>
+          <td>${esc(src.label)} (${String(cnt).padStart(2,'0')})</td>
+          <td style="text-align:right">${fmtTr(py)}</td>
+          <td style="text-align:right">${fmtTr(p1)}<br><span style="font-size:9.5pt">(${fmtPct(pctOf(p1,py))})</span></td>
+          <td style="text-align:right">${fmtTr(p2)}<br><span style="font-size:9.5pt">(${fmtPct(pctOf(p2,py))})</span></td>
+          <td style="text-align:right">${fmtTr(p3)}<br><span style="font-size:9.5pt">(${fmtPct(pctOf(p3,py))})</span></td>
+          <td style="text-align:right">${fmtTr(p4)}<br><span style="font-size:9.5pt">(${fmtPct(pctOf(p4,py))})</span></td>
+          ${isAct ? `<td style="text-align:right"><b>${fmtTr(valM)}</b><br><span style="font-size:9.5pt">(${fmtPct(pctOf(valM,py))})</span></td>` : ''}
+        </tr>`;
+      }).join('');
+
+      const warnList = BASE_PROJECTS.filter(p => {
+        if (!isAct) return false;
+        const pm = getPlanM(p, m);
+        return pm > 0 && ((getActM(p.id, m).value ?? 0) / pm) < 0.999;
+      });
+
+      const appRows = BASE_PROJECTS.map(p => {
+        const py = getPlanYr(p), pm = getPlanM(p, m), ao = getActM(p.id, m), st = getStatus(p, m);
+        const pct = py ? ((isAct ? (ao.value ?? 0) : pm) / py * 100) : 0;
+        return `<tr>
+          <td style="text-align:center">${p.stt}</td>
+          <td>${esc(p.name)}</td>
+          <td style="text-align:center;font-size:9.5pt">${p.maSTC || '—'}</td>
+          <td style="text-align:center;font-size:9.5pt">${esc(SOURCES[p.source].shortLabel)}</td>
+          <td style="text-align:right">${fmtTr(py)}</td>
+          <td style="text-align:right">${fmtTr(pm)}</td>
+          <td style="text-align:right">${isAct ? (ao.value === null ? '—' : fmtTr(ao.value)) : '—'}</td>
+          <td style="text-align:right">${fmtPct(pct)}</td>
+          <td style="text-align:center">T${p.finishMonth}/2027</td>
+          <td style="text-align:center;font-size:9.5pt">${esc(st.label)}</td>
+          ${incNotes ? `<td style="font-size:9.5pt">${esc(state.notes[p.id] || p.assessment)}</td>` : ''}
+        </tr>`;
+      }).join('');
+
+      const carryNoteHtml = isCarryPeriod ? ` <em>(số liệu thực tế mới nhất được cập nhật đến tháng ${lm}/2027)</em>` : '';
+
+      $('report-document-root').innerHTML = `
+        <article class="nd30-sheet" id="nd30-main-page">
+          <!-- Quốc hiệu, Tiêu ngữ, Tên cơ quan theo Nghị định 30/2020/NĐ-CP -->
+          <table class="nd30-hdr-tbl">
+            <tr>
+              <td style="width:41%">
+                <div style="font-size:12pt;font-weight:bold;text-transform:uppercase;line-height:1.25">ỦY BAN NHÂN DÂN<br>PHƯỜNG BÌNH QUỚI</div>
+                <div><span class="nd30-line-short"></span></div>
+                <div style="font-size:13pt;margin-top:6pt">Số: ${esc(so)}</div>
+              </td>
+              <td style="width:59%">
+                <div style="font-size:12pt;font-weight:bold;text-transform:uppercase;line-height:1.25">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+                <div style="font-size:13pt;font-weight:bold;margin-top:2pt"><span class="nd30-line-full">Độc lập - Tự do - Hạnh phúc</span></div>
+                <div style="font-size:13pt;font-style:italic;margin-top:6pt">Bình Quới, ngày ${esc(dd)} tháng ${esc(mm)} năm ${esc(yy)}</div>
+              </td>
+            </tr>
+          </table>
+
+          <!-- Tên loại và trích yếu -->
+          <div style="text-align:center;margin:10pt 0 12pt 0">
+            <div style="font-size:14pt;font-weight:bold;text-transform:uppercase">BÁO CÁO</div>
+            <div style="font-size:13.5pt;font-weight:bold;margin-top:2pt">${esc(trichYeu)}</div>
+            <div><span class="nd30-line-short" style="width:28%;margin-top:4pt"></span></div>
+          </div>
+
+          <p style="text-align:center;margin-bottom:10pt">Kính gửi: ${esc(kinhGui)}.</p>
+
+          <p class="nd30-indent">Căn cứ Công văn số 38911/STC-CSTH ngày 20 tháng 12 năm 2026 của Sở Tài chính và Công văn số 2448/UBND-KTHTĐT ngày 24 tháng 12 năm 2026 của Ủy ban nhân dân phường Bình Quới về lập kế hoạch giải ngân vốn đầu tư công năm 2027.</p>
+          <p class="nd30-indent">Ủy ban nhân dân phường Bình Quới báo cáo tình hình thực hiện kế hoạch giải ngân vốn đầu tư công năm 2027 tính đến <strong>${esc(monthLabel(m))}</strong>${carryNoteHtml} như sau:</p>
+
+          <p style="font-weight:bold;margin-top:8pt">1. Kế hoạch vốn và chỉ tiêu giải ngân năm 2027</p>
+          <p class="nd30-indent">Tổng kế hoạch vốn đầu tư công năm 2027 dự kiến bố trí là <strong>${fmtTr(totYr)} triệu đồng</strong> (${fmtTy(totYr)} đồng) cho 12 dự án, nhiệm vụ (gồm 01 dự án chuyển tiếp, 09 dự án khởi công mới và 02 nhiệm vụ chuẩn bị đầu tư), chia thành 03 nguồn vốn: Ngân sách Thành phố bổ sung có mục tiêu (${fmtTr(sumPlanYr('muc_tieu'))} triệu đồng, 04 dự án, nhiệm vụ); Ngân sách Thành phố bổ sung cân đối (${fmtTr(sumPlanYr('can_doi'))} triệu đồng, 06 dự án); và Ngân sách Thành phố (${fmtTr(sumPlanYr('ngan_sach_tp'))} triệu đồng, 02 dự án, nhiệm vụ).</p>
+
+          <p style="font-weight:bold;margin-top:8pt">2. Bảng tổng hợp kế hoạch và kết quả giải ngân lũy kế</p>
+          <div style="text-align:right;font-size:11pt;font-style:italic;margin-bottom:2pt">Đơn vị tính: triệu đồng.</div>
+          <table class="nd30-tbl">
+            <thead>
+              <tr>
+                <th style="width:5%">TT</th>
+                <th>Nguồn vốn (số dự án)</th>
+                <th style="width:12%">Vốn 2027</th>
+                <th style="width:11%">Quý I</th>
+                <th style="width:11%">Quý II</th>
+                <th style="width:11%">Quý III</th>
+                <th style="width:11%">Quý IV</th>
+                ${isAct ? `<th style="width:12%">Thực tế T${m}${isCarryPeriod ? '*' : ''}</th>` : ''}
+              </tr>
+            </thead>
+            <tbody>
+              ${srcRowsHtml}
+              <tr style="font-weight:bold">
+                <td style="text-align:center">—</td>
+                <td>Tổng cộng (12)</td>
+                <td style="text-align:right">${fmtTr(totYr)}</td>
+                <td style="text-align:right">${fmtTr(sumPlanM(3))}<br><span style="font-size:9.5pt">(${fmtPct(pctOf(sumPlanM(3),totYr))})</span></td>
+<td style="text-align:right">${fmtTr(sumPlanM(6))}<br><span style="font-size:9.5pt">(${fmtPct(pctOf(sumPlanM(6),totYr))})</span></td>
+                <td style="text-align:right">${fmtTr(sumPlanM(9))}<br><span style="font-size:9.5pt">(${fmtPct(pctOf(sumPlanM(9),totYr))})</span></td>
+                <td style="text-align:right">${fmtTr(sumPlanM(12))}<br><span style="font-size:9.5pt">(${fmtPct(pctOf(sumPlanM(12),totYr))})</span></td>
+                ${isAct ? `<td style="text-align:right">${fmtTr(totActM)}<br><span style="font-size:9.5pt">(${fmtPct(pctOf(totActM,totYr))})</span></td>` : ''}
+              </tr>
+              <tr>
+                <td style="text-align:center">—</td>
+                <td><b>Chỉ tiêu Thành phố</b></td>
+                <td style="text-align:center">—</td>
+                <td style="text-align:center"><b>≥ 20%</b></td>
+                <td style="text-align:center"><b>≥ 45%</b></td>
+                <td style="text-align:center"><b>≥ 75%</b></td>
+                <td style="text-align:center"><b>100%</b></td>
+                ${isAct ? `<td style="text-align:center"><b>≥ ${qTarget}%</b></td>` : ''}
+              </tr>
+            </tbody>
+          </table>
+          ${isCarryPeriod ? `<div style="font-size:10pt;font-style:italic;margin-top:2pt">(*) Số liệu thực tế kế thừa lũy kế mới nhất đã nhập đến tháng ${lm}/2027.</div>` : ''}
+
+          <p style="font-weight:bold;margin-top:8pt">3. Đánh giá tiến độ thực hiện và cảnh báo vướng mắc</p>
+          ${!isAct
+            ? `<p class="nd30-indent">Kế hoạch giải ngân đăng ký bảo đảm vượt chỉ tiêu của Thành phố trong quý I (${fmtPct(pctOf(sumPlanM(3),totYr))}), quý II (${fmtPct(pctOf(sumPlanM(6),totYr))}) và quý III (${fmtPct(pctOf(sumPlanM(9),totYr))}); phấn đấu giải ngân đạt 100% kế hoạch vốn được giao trong năm 2027. Lộ trình hoàn thành giải ngân 100% gồm: 01 dự án trong quý I, 02 dự án trong quý II, 06 dự án, nhiệm vụ trong quý III và 03 dự án trong quý IV.</p>`
+            : `<p class="nd30-indent">Tính đến ${esc(monthLabel(m))}${carryNoteHtml}, tổng giá trị giải ngân thực tế lũy kế đạt <strong>${fmtTr(totActM)} triệu đồng</strong>, tương đương <strong>${fmtPct(curPct)}</strong> kế hoạch vốn năm (so với kế hoạch đăng ký kỳ là ${fmtTr(totPlanM)} triệu đồng, đạt ${fmtPct(pctOf(totActM,totPlanM))}). ${curPct >= qTarget ? 'Tỷ lệ giải ngân đạt và vượt chỉ tiêu Thành phố giao.' : 'Tỷ lệ giải ngân chưa đạt mốc chỉ tiêu Thành phố giao, cần tập trung đẩy nhanh tiến độ.'}</p>
+               ${warnList.length
+                 ? `<p class="nd30-indent">Có <strong>${warnList.length} dự án</strong> chưa đạt kế hoạch lũy kế tại kỳ báo cáo, cần đôn đốc xử lý hồ sơ và tháo gỡ vướng mắc:</p>
+                    ${warnList.map(p => {
+                      const pm = getPlanM(p, m), av = getActM(p.id, m).value ?? 0;
+                      return `<p class="nd30-indent">- <strong>${esc(p.shortName)}</strong> (KH: ${fmtTr(pm)} tr; Thực tế: ${fmtTr(av)} tr – ${fmtPct(pctOf(av,pm))})${state.notes[p.id] ? ': ' + esc(state.notes[p.id]) : '.'}</p>`;
+                    }).join('')}`
+                 : `<p class="nd30-indent">Tất cả các dự án đến kỳ giải ngân đều bảo đảm đúng hoặc vượt tiến độ kế hoạch đã đăng ký.</p>`}`
+          }
+
+          <p style="font-weight:bold;margin-top:8pt">4. Nhiệm vụ, giải pháp trọng tâm</p>
+          <p class="nd30-indent">Chỉ đạo Ban Quản lý dự án đầu tư xây dựng phường bám sát sơ đồ Gantt chi tiết, đẩy nhanh thủ tục đầu tư, lựa chọn nhà thầu, bố trí địa điểm học tạm (đối với dự án Trường THCS Thanh Đa) và bàn giao mặt bằng đúng mốc thời gian; tăng cường kiểm tra, kịp thời báo cáo Sở Tài chính các vướng mắc vượt thẩm quyền; giao Phòng Kinh tế, Hạ tầng và Đô thị thường xuyên theo dõi, tổng hợp và thực hiện chế độ báo cáo định kỳ theo quy định.</p>
+          <p class="nd30-indent">Ủy ban nhân dân phường Bình Quới kính báo cáo ${esc(kinhGui)} tổng hợp, theo dõi./.</p>
+          ${incApp ? `<p style="font-style:italic;font-size:12pt;margin-top:6pt">(Đính kèm Phụ lục: Bảng chi tiết tình hình giải ngân 12 dự án, nhiệm vụ năm 2027).</p>` : ''}
+
+          <!-- Khối Nơi nhận và Chữ ký chuẩn NĐ 30 -->
+          <table class="nd30-sig-tbl">
+            <tr>
+              <td style="width:52%;font-size:11pt;line-height:1.35">
+                <div style="font-size:12pt;font-weight:bold;font-style:italic;margin-bottom:2pt">Nơi nhận:</div>
+                ${recips.map(l => `<div>${esc(l)}</div>`).join('')}
+              </td>
+              <td style="width:48%;text-align:center">
+                <div style="font-size:13pt;font-weight:bold;text-transform:uppercase;line-height:1.25">${sTitleLines}</div>
+                <div style="height:68pt"></div>
+                <div style="font-size:13pt;font-weight:bold">${esc(sName)}</div>
+              </td>
+            </tr>
+          </table>
+        </article>
+
+        ${incApp ? `
+        <article class="nd30-sheet nd30-sheet-land" id="nd30-appendix-page">
+          <table class="nd30-hdr-tbl" style="margin-bottom:8pt">
+            <tr>
+              <td style="width:38%;font-size:11.5pt;font-weight:bold">ỦY BAN NHÂN DÂN<br>PHƯỜNG BÌNH QUỚI<div><span class="nd30-line-short" style="width:35%"></span></div></td>
+              <td style="width:62%;font-size:11.5pt;font-weight:bold">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br><span class="nd30-line-full" style="font-size:12pt">Độc lập - Tự do - Hạnh phúc</span></td>
+            </tr>
+          </table>
+          <div style="text-align:center;margin-bottom:8pt">
+            <div style="font-size:13pt;font-weight:bold;text-transform:uppercase">PHỤ LỤC CHI TIẾT TÌNH HÌNH GIẢI NGÂN 12 DỰ ÁN, NHIỆM VỤ NĂM 2027</div>
+            <div style="font-size:11.5pt;font-style:italic">(Kèm theo Báo cáo số ${esc(so)} ngày ${esc(dd)} tháng ${esc(mm)} năm ${esc(yy)} của UBND phường Bình Quới — Kỳ: ${esc(monthLabel(m))}${isCarryPeriod ? `, số liệu mới nhất T${lm}/2027` : ''})</div>
+          </div>
+          <div style="text-align:right;font-size:10.5pt;font-style:italic;margin-bottom:2pt">Đơn vị tính: triệu đồng.</div>
+          <table class="nd30-tbl" style="font-size:10pt">
+            <thead>
+              <tr>
+                <th style="width:4%">STT</th>
+                <th>Tên công trình, dự án</th>
+                <th style="width:8%">Mã STC</th>
+                <th style="width:10%">Nguồn vốn</th>
+                <th style="width:9%">KH 2027</th>
+                <th style="width:9%">KH lũy kế T${m}</th>
+                <th style="width:9%">Thực tế T${m}</th>
+                <th style="width:7%">Tỷ lệ</th>
+                <th style="width:8%">Xong 100%</th>
+                <th style="width:10%">Đánh giá</th>
+                ${incNotes ? `<th style="width:18%">Ghi chú / Khả thi</th>` : ''}
+              </tr>
+            </thead>
+            <tbody>
+              ${appRows}
+              <tr style="font-weight:bold;background:#F5F5F5">
+                <td colspan="4" style="text-align:center">TỔNG CỘNG (12 DỰ ÁN, NHIỆM VỤ)</td>
+                <td style="text-align:right">${fmtTr(totYr)}</td>
+                <td style="text-align:right">${fmtTr(totPlanM)}</td>
+                <td style="text-align:right">${isAct ? fmtTr(totActM) : '—'}</td>
+                <td style="text-align:right">${fmtPct(curPct)}</td>
+                <td colspan="${incNotes ? 3 : 2}" style="text-align:center">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>` : ''}
+      `;
+    }
+
+    function downloadWordDoc() {
+      renderReport();
+      const mainEl = $('nd30-main-page');
+      const appEl = $('nd30-appendix-page');
+      const mainHtml = mainEl ? mainEl.innerHTML : '';
+      const appHtml = appEl ? appEl.innerHTML : '';
+      const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+      <head><meta charset="utf-8"><title>Bao cao giai ngan 2027 - UBND Phuong Binh Quoi</title>
+      <style>
+        @page WordSection1 { size: 210mm 297mm; margin: 20mm 15mm 20mm 30mm; mso-page-orientation: portrait; }
+        @page WordSection2 { size: 297mm 210mm; margin: 15mm 15mm 15mm 20mm; mso-page-orientation: landscape; }
+        div.WordSection1 { page: WordSection1; }
+        div.WordSection2 { page: WordSection2; }
+        body { font-family: "Times New Roman", serif; font-size: 13pt; line-height: 1.38; color: #000; }
+        p { margin: 0 0 6pt 0; text-align: justify; }
+        .nd30-indent { text-indent: 12.7mm; }
+        .nd30-tbl { width: 100%; border-collapse: collapse; margin: 6pt 0; font-size: 10.5pt; }
+        .nd30-tbl th, .nd30-tbl td { border: 1px solid #000; padding: 3pt 4pt; }
+        .nd30-tbl th { font-weight: bold; background: #EFEFEF; text-align: center; }
+        .nd30-hdr-tbl, .nd30-sig-tbl { width: 100%; border-collapse: collapse; border: 0; }
+        .nd30-hdr-tbl td, .nd30-sig-tbl td { border: 0; vertical-align: top; }
+        .nd30-hdr-tbl td { text-align: center; }
+        .nd30-line-full { border-bottom: 1px solid #000; }
+        .nd30-line-short { display: inline-block; border-top: 1px solid #000; width: 42%; }
+      </style></head><body>
+      <div class="WordSection1">${mainHtml}</div>
+      ${appHtml ? `<br clear="all" style="page-break-before:always;mso-break-type:section-break"><div class="WordSection2">${appHtml}</div>` : ''}
+      </body></html>`;
+      const blob = new Blob(['\uFEFF' + doc], { type: 'application/msword;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `BaoCao_GiaiNgan_ND30_BinhQuoi_T${state.selectedMonth}_2027.doc`;
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+      showToast('Đã tải bản Word (.doc) đúng lề A4 Nghị định 30 (Phụ lục khổ ngang)!', 'success');
+    }
+
+    /* =================== 8. XUẤT EXCEL / CSV & DỮ LIỆU MẪU =================== */
+    function buildMatrixRows(withAct) {
+      const rows = [['STT','Mã STC','Tên dự án','Nguồn vốn','Loại dự án','KH năm 2027','T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12','Ghi chú']];
+      BASE_PROJECTS.forEach(p => rows.push([p.stt, p.maSTC||'', p.name, SOURCES[p.source].label, p.category, getPlanYr(p), ...Array.from({length:12},(_,i)=>withAct?(state.actuals[p.id][i]??''):''), state.notes[p.id]||'']));
+      return rows;
+    }
+    function buildPlanRows() {
+      const rows = [['STT','Mã STC','Tên dự án','Nguồn vốn','Loại dự án','KH năm 2027','T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12']];
+      BASE_PROJECTS.forEach(p => rows.push([p.stt, p.maSTC||'', p.name, SOURCES[p.source].label, p.category, getPlanYr(p), ...Array.from({length:12},(_,i)=>getPlanM(p,i+1))]));
+      return rows;
+    }
+    function downloadCsv(rows, name) {
+      const csv = rows.map(r => r.map(c => { const s = String(c ?? ''); return /[",\n\r;]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s; }).join(',')).join('\r\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'})); a.download = name;
+      document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+    }
+    function setSheetCols(ws, widths) {
+      ws['!cols'] = widths.map(wch => ({ wch }));
+      return ws;
+    }
+    function exportData(mode) {
+      const ok = typeof XLSX !== 'undefined';
+      const matrixCols = [5, 11, 46, 26, 16, 13, 10,10,10,10,10,10,10,10,10,10,10,10, 32];
+      if (mode === 'tpl-csv') { downloadCsv(buildMatrixRows(hasActual()), 'Mau_GiaiNgan_BinhQuoi_2027.csv'); return showToast('Đã tải mẫu CSV.'); }
+      if (mode === 'tpl-xlsx') {
+        if (!ok) { downloadCsv(buildMatrixRows(hasActual()), 'Mau_GiaiNgan_BinhQuoi_2027.csv'); return showToast('Dùng bản CSV (SheetJS chưa tải).','warning'); }
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, setSheetCols(XLSX.utils.aoa_to_sheet(buildMatrixRows(hasActual())), matrixCols), 'Nhap_Thuc_Te_2027');
+        XLSX.utils.book_append_sheet(wb, setSheetCols(XLSX.utils.aoa_to_sheet(buildPlanRows()), matrixCols.slice(0,-1)), 'Ke_Hoach_CV2448');
+        XLSX.writeFile(wb, 'Mau_GiaiNgan_BinhQuoi_2027.xlsx');
+        return showToast('Đã tải mẫu Excel (.xlsx)!');
+      }
+      const m = state.selectedMonth;
+      const sum = [['STT','Mã STC','Tên dự án','Nguồn vốn','Loại','KH 2027',`KH T${m}`,`Thực tế T${m}`,'% KH năm','Cảnh báo','Ghi chú'],
+        ...BASE_PROJECTS.map(p => {
+          const py = getPlanYr(p), pm = getPlanM(p, m), av = getActM(p.id, m).value;
+          return [p.stt, p.maSTC||'', p.name, SOURCES[p.source].label, p.category, py, pm, av===null?'':av, py ? +((av??0)/py*100).toFixed(2) : 0, getStatus(p,m).label, state.notes[p.id]||''];
+        })];
+      if (!ok) { downloadCsv(sum, `BaoCao_BinhQuoi_T${m}_2027.csv`); return showToast('Đã xuất báo cáo CSV.'); }
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, setSheetCols(XLSX.utils.aoa_to_sheet(sum), [5,11,46,26,16,13,13,13,10,14,32]), `Tong_Hop_T${m}`);
+      XLSX.utils.book_append_sheet(wb, setSheetCols(XLSX.utils.aoa_to_sheet(buildMatrixRows(true)), matrixCols), 'Chi_Tiet_Thuc_Te');
+      XLSX.utils.book_append_sheet(wb, setSheetCols(XLSX.utils.aoa_to_sheet(buildPlanRows()), matrixCols.slice(0,-1)), 'Ke_Hoach_CV2448');
+      XLSX.writeFile(wb, `BaoCao_GiaiNgan_BinhQuoi_T${m}_2027.xlsx`);
+      showToast(`Đã xuất báo cáo Excel T${m}/2027!`);
+    }
+
+    function loadSample() {
+      const sp = { DA01:[0,0,100], DA02:[6200,7100,7600], DA03:[14000,14500,15200], DA04:[0,0,0], DA05:[3500,4000,4500], DA06:[0,0,0], DA07:[3000,3200,5100], DA08:[0,0,420], DA09:[0,0,2000], DA10:[0,0,200], DA11:[0,0,1200], DA12:[0,0,0] };
+      const sn = { DA02:'[Mẫu] Chậm hồ sơ tạm ứng gói thiết bị PCCC.', DA06:'[Mẫu] Chờ phê duyệt BCKT-KT & ĐMKT-KT.', DA08:'[Mẫu] Đang thẩm định lại dự toán cải tạo.', DA11:'[Mẫu] Vướng tiến độ bố trí địa điểm học tạm.' };
+      BASE_PROJECTS.forEach(p => { state.actuals[p.id] = Array(12).fill(null); sp[p.id].forEach((v,i)=>state.actuals[p.id][i]=v); state.notes[p.id] = sn[p.id] || ''; });
+      state.selectedMonth = 3; state.viewMode = 'actual';
+      let g = 0, y = 0, r = 0;
+      BASE_PROJECTS.forEach(p => { const k = getStatus(p, 3).key; if (k === 'success') g++; else if (k === 'warning') y++; else if (k === 'error') r++; });
+      const totYr = sumPlanYr(), actT3 = sumActM(3);
+      addHistory('Mẫu kiểm thử', 'Quý I (T1–T3/2027)', `Lũy kế T3: ${fmtTr(actT3)} tr đ (${fmtPct(totYr ? actT3 / totYr * 100 : 0)} • ${g} Đạt, ${y} Vàng, ${r} Đỏ)`);
+      saveState(); renderImportPage();
+      showToast('Đã nạp dữ liệu mẫu T1–T3/2027!', 'info');
+    }
+
+    /* =================== 9. SỰ KIỆN =================== */
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchPage(b.dataset.page)));
+    $('btn-banner-import').addEventListener('click', () => switchPage('import'));
+    $('btn-banner-report').addEventListener('click', () => switchPage('report'));
+    $('gs-status-pill').addEventListener('click', () => { switchPage('import'); switchImpTab('gsheet'); });
+
+    $('select-month').addEventListener('change', e => {
+      state.selectedMonth = +e.target.value; saveState();
+      if (!$('view-report').classList.contains('hidden')) renderReport();
+      else renderDashboard();
+    });
+    $('mode-plan').addEventListener('click', () => { state.viewMode = 'plan'; saveState(); renderDashboard(); });
+    $('mode-actual').addEventListener('click', () => {
+      if (!hasActual()) showToast('Chưa có thực tế; hãy vào Nhập số liệu.', 'warning');
+      state.viewMode = 'actual'; saveState(); renderDashboard();
+    });
+    document.querySelectorAll('.quick-status-btn').forEach(b => b.addEventListener('click', () => {
+      state.tblFilterStatus = state.tblFilterStatus === b.dataset.quickStatus ? 'all' : b.dataset.quickStatus;
+      $('filter-status').value = state.tblFilterStatus; renderProjectTable();
+      $('table-subtitle').scrollIntoView({ behavior:'smooth', block:'center' });
+    }));
+    document.querySelectorAll('.src-bar-tab').forEach(b => b.addEventListener('click', () => {
+      state.srcBarFilter = b.dataset.srcBar;
+      document.querySelectorAll('.src-bar-tab').forEach(x => x.className = `src-bar-tab px-2.5 py-1 rounded text-[11px] font-semibold ${x === b ? 'bg-light-primary text-white' : 'text-light-on-surface-variant'}`);
+      renderSourcesPanel();
+    }));
+    $('curve-tab-month').addEventListener('click', () => { state.curveMode='month'; $('curve-tab-month').className='px-3 py-1 rounded bg-light-primary text-white text-[11px] font-semibold'; $('curve-tab-quarter').className='px-3 py-1 rounded text-light-on-surface-variant text-[11px] font-semibold'; renderSCurveAndSim(); });
+    $('curve-tab-quarter').addEventListener('click', () => { state.curveMode='quarter'; $('curve-tab-quarter').className='px-3 py-1 rounded bg-light-primary text-white text-[11px] font-semibold'; $('curve-tab-month').className='px-3 py-1 rounded text-light-on-surface-variant text-[11px] font-semibold'; renderSCurveAndSim(); });
+    ['sim-big-pct','sim-thcs-delay','sim-realloc'].forEach(id => $(id).addEventListener('input', renderSCurveAndSim));
+    $('btn-reset-sim').addEventListener('click', () => { $('sim-big-pct').value=0; $('sim-thcs-delay').value=0; $('sim-realloc').value=0; renderSCurveAndSim(); });
+
+    document.querySelectorAll('.tbl-src-tab').forEach(b => b.addEventListener('click', () => {
+      state.tblFilterSrc = b.dataset.filterSrc;
+      document.querySelectorAll('.tbl-src-tab').forEach(x => x.className = `tbl-src-tab px-3 py-1 rounded text-[11px] font-semibold ${x === b ? 'bg-light-primary text-white' : 'text-light-on-surface-variant'}`);
+      renderProjectTable();
+    }));
+    $('filter-search').addEventListener('input', e => { state.tblSearch = e.target.value; renderProjectTable(); });
+    $('filter-cat').addEventListener('change', e => { state.tblFilterCat = e.target.value; renderProjectTable(); });
+    $('filter-status').addEventListener('change', e => { state.tblFilterStatus = e.target.value; renderProjectTable(); });
+
+    $('btn-export-xlsx').addEventListener('click', () => exportData('report'));
+    $('btn-dl-template-xlsx').addEventListener('click', () => exportData('tpl-xlsx'));
+    $('btn-dl-template-csv').addEventListener('click', () => exportData('tpl-csv'));
+    $('btn-load-sample').addEventListener('click', loadSample);
+    $('btn-clear-actuals').addEventListener('click', () => openConfirm('Xóa toàn bộ thực tế?', 'Xóa giá trị thực tế và ghi chú năm 2027 (giữ nguyên KH gốc CV 2448).', () => {
+      BASE_PROJECTS.forEach(p => { state.actuals[p.id] = Array(12).fill(null); state.notes[p.id] = ''; });
+      state.viewMode = 'plan'; addHistory('Xóa thực tế', 'Cả năm 2027', 'Đặt lại về chưa nhập'); saveState(); renderImportPage(); showToast('Đã xóa toàn bộ thực tế.', 'info');
+    }));
+
+    document.querySelectorAll('.imp-tab').forEach(b => b.addEventListener('click', () => switchImpTab(b.dataset.impTab)));
+    const dz = $('dropzone'), fi = $('file-input');
+    dz.addEventListener('click', () => fi.click());
+    dz.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fi.click(); } });
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('border-light-primary'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('border-light-primary'));
+    dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('border-light-primary'); if (e.dataTransfer.files?.length) handleFileUpload(e.dataTransfer.files[0]); });
+    fi.addEventListener('change', e => { if (e.target.files?.length) handleFileUpload(e.target.files[0]); fi.value = ''; });
+    $('btn-parse-paste').addEventListener('click', () => parseRowsToPreview(parseDelimitedText($('paste-textarea').value), 'Dán nhanh Excel/Sheets'));
+    $('btn-cancel-preview').addEventListener('click', () => { pendingImportPayload = null; $('import-preview-card').classList.add('hidden'); });
+    $('btn-confirm-import').addEventListener('click', applyPendingImport);
+
+    $('manual-month').addEventListener('change', renderManualTable);
+    $('manual-filter-src').addEventListener('change', renderManualTable);
+    document.querySelectorAll('.entry-type-btn').forEach(b => b.addEventListener('click', () => { state.manualEntryType = b.dataset.entryType; renderManualTable(); }));
+    $('btn-manual-fill-plan').addEventListener('click', () => { document.querySelectorAll('[data-mv]').forEach(i => i.value = i.dataset.ps); updateManualTotals(); showToast('Đã điền nhanh theo KH kỳ!', 'info'); });
+    $('btn-manual-save').addEventListener('click', saveManualTable);
+
+    // Google Sheets events
+    $('btn-gs-save-cfg').addEventListener('click', () => { saveGsheetCfg(); showToast('Đã lưu cấu hình Google Sheets!'); });
+    $('btn-gs-pull-csv').addEventListener('click', pullGoogleSheetCsv);
+    $('btn-gs-push').addEventListener('click', pushToGoogleSheets);
+    $('btn-gs-pull-api').addEventListener('click', () => pullFromGoogleApi(false));
+    $('btn-gs-test').addEventListener('click', () => pullFromGoogleApi(true));
+    $('gs-auto-push').addEventListener('change', saveGsheetCfg);
+    $('btn-copy-gas').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText($('gas-code-block').textContent); showToast('Đã sao chép mã Google Apps Script!'); }
+      catch { showToast('Hãy bôi đen và copy thủ công khung mã bên dưới.', 'warning'); }
+    });
+
+    // Plan adjust & history
+    $('btn-save-plan').addEventListener('click', () => {
+      document.querySelectorAll('[data-pa]').forEach(i => {
+        if (i.value.trim() === '') return;
+        const v = +i.value;
+        if (isFinite(v) && v >= 0) state.planOverrides[i.dataset.pa] = round2(v);
+      });
+      addHistory('Điều chỉnh KH vốn', 'Năm 2027', `Tổng KH: ${fmtTr(sumPlanYr())} tr`); saveState(); renderImportPage(); showToast('Đã lưu kế hoạch vốn mới!');
+    });
+    $('btn-reset-plan').addEventListener('click', () => openConfirm('Khôi phục KH gốc CV 2448?', 'Quay lại kế hoạch gốc 144.650 tr đ.', () => {
+      BASE_PROJECTS.forEach(p => state.planOverrides[p.id] = p.plan2027);
+      addHistory('Khôi phục KH gốc', 'Năm 2027', '144.650 tr đ'); saveState(); renderImportPage(); showToast('Đã khôi phục kế hoạch gốc.');
+    }));
+    $('btn-clear-history').addEventListener('click', () => { state.history = []; saveState(); renderHistory(); });
+
+    // Report controls
+    ['rpt-so','rpt-date','rpt-to','rpt-subject','rpt-signer-title','rpt-signer-name','rpt-recipients','rpt-inc-appendix','rpt-inc-milestones']
+      .forEach(id => {
+        $(id).addEventListener('input', renderReport);
+        $(id).addEventListener('change', renderReport);
+      });
+    $('btn-print-doc').addEventListener('click', () => { renderReport(); window.print(); });
+    $('btn-download-word').addEventListener('click', downloadWordDoc);
+    window.addEventListener('beforeprint', renderReport);
+
+    // Drawer & confirm modal
+    $('btn-close-drawer').addEventListener('click', closeDrawer);
+    $('btn-drawer-close-2').addEventListener('click', closeDrawer);
+    $('drawer-backdrop').addEventListener('click', closeDrawer);
+    $('btn-drawer-edit').addEventListener('click', () => {
+      const pid = currentDrawerProjId;
+      closeDrawer();
+      $('manual-filter-src').value = 'all';
+      $('manual-month').value = String(state.selectedMonth);
+      switchPage('import');
+      switchImpTab('manual');
+      setTimeout(() => {
+        const inp = document.querySelector(`[data-mv="${pid}"]`);
+        if (inp) { inp.scrollIntoView({ behavior:'smooth', block:'center' }); inp.focus(); inp.select(); }
+      }, 260);
+    });
+    const hideConfirm = () => { $('confirm-modal').classList.add('hidden'); confirmCallback = null; };
+    $('confirm-cancel').addEventListener('click', hideConfirm);
+    $('confirm-backdrop').addEventListener('click', hideConfirm);
+    $('confirm-ok').addEventListener('click', () => { const cb = confirmCallback; hideConfirm(); if (cb) cb(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('confirm-modal').classList.contains('hidden')) hideConfirm(); else if (!$('detail-drawer').classList.contains('hidden')) closeDrawer(); } });
+
+    // Boot
+    renderDashboard();
+  })();
+  </script>
+</body>
+</html>			
